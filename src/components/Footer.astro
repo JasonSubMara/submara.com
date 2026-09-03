@@ -1,0 +1,17 @@
+---
+const year = 2024;
+---
+
+<footer class="footer">
+	<div class="footer__inner">
+		<p class="footer__copy">© {year} JasonSubmara. All rights reserved.</p>
+		<a href="#top" class="btn btn--sm back-to-top">BACK TO TOP</a>
+	</div>
+</footer>
+
+<script>
+	document.querySelector('.back-to-top')?.addEventListener('click', (event) => {
+		event.preventDefault();
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	});
+</script>

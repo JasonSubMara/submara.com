@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { formatPostDate } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<SiteLayout title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+	<main>
+		<div class="page-header">
+			<div class="container">
+				<p class="label page-header__label">BLOG</p>
+				<h1 class="page-title">Blog</h1>
+				<p class="page-header__subtitle">
+					WRITING ABOUT WEB DEVELOPMENT, BACKEND SYSTEMS, DATABASES, AND EVERYTHING IN BETWEEN.
+				</p>
+			</div>
+		</div>
+		<section class="section">
+			<div class="container">
+				<div class="articles-grid">
+					{
+						posts.map((post) => (
+							<a href={`/blog/${post.id}/`} class="card" style="text-decoration:none; display:block;">
+								<p class="card__label">{formatPostDate(post.data.pubDate)}</p>
+								<h2 class="card__title">{post.data.title}</h2>
+								<p class="card__excerpt">{post.data.description}</p>
+							</a>
+						))
+					}
+				</div>
+			</div>
+		</section>
+	</main>
+</SiteLayout>
+
+<style>
+	.articles-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 24px;
+	}
+
+	@media (max-width: 768px) {
+		.articles-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

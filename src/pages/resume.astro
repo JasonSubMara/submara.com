@@ -1,0 +1,424 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<SiteLayout title={`Resume | ${SITE_TITLE}`} description="Resume of JasonSubmara">
+	<main>
+		<div class="page-header">
+			<div class="container">
+				<p class="label page-header__label">RESUME</p>
+				<h1 class="page-title">Resume</h1>
+			</div>
+		</div>
+
+		<section class="resume-section">
+			<div class="container">
+				<div class="resume-layout">
+					<div class="resume-left">
+						<div>
+							<h2 class="resume-name">JasonSubmara</h2>
+							<p class="resume-title">FULL-STACK DEVELOPER</p>
+							<p class="resume-tagline">I build scalable web apps and share what I learn.</p>
+						</div>
+
+						<div class="resume-contact">
+							<div class="resume-contact__item">
+								<span class="resume-contact__label">Location</span>
+								<span class="resume-contact__value">Jakarta, Indonesia</span>
+							</div>
+							<div class="resume-contact__item">
+								<span class="resume-contact__label">Email</span>
+								<span class="resume-contact__value">
+									<a href="mailto:hello@submara.com">hello@submara.com</a>
+								</span>
+							</div>
+							<div class="resume-contact__item">
+								<span class="resume-contact__label">GitHub</span>
+								<span class="resume-contact__value">
+									<a href="https://github.com/jasonsubmara" target="_blank" rel="noopener">
+										github.com/jasonsubmara
+									</a>
+								</span>
+							</div>
+							<div class="resume-contact__item">
+								<span class="resume-contact__label">LinkedIn</span>
+								<span class="resume-contact__value">
+									<a href="https://linkedin.com/in/jasonsubmara" target="_blank" rel="noopener">
+										linkedin.com/in/jasonsubmara
+									</a>
+								</span>
+							</div>
+							<div class="resume-contact__item">
+								<span class="resume-contact__label">Website</span>
+								<span class="resume-contact__value">
+									<a href="https://submara.com">submara.com</a>
+								</span>
+							</div>
+						</div>
+
+						<a href="mailto:hello@submara.com" class="btn" style="text-align:center; justify-content:center;">
+							LET'S BUILD SOMETHING TOGETHER
+						</a>
+
+						<div class="resume-education">
+							<p class="resume-education__label">Education</p>
+							<p class="resume-education__degree">BACHELOR OF COMPUTER SCIENCE</p>
+							<p class="resume-education__school">University of Indonesia, 2016 – 2020</p>
+						</div>
+					</div>
+
+					<div class="resume-right">
+						<div class="resume-block">
+							<h3 class="resume-block__title">EXPERIENCE</h3>
+							<div class="exp-item">
+								<div class="exp-item__header">
+									<span class="exp-item__role">FULL-STACK DEVELOPER</span>
+									<span class="exp-item__period">2022 – PRESENT</span>
+								</div>
+								<p class="exp-item__desc">
+									Building end-to-end web applications for startups and SaaS projects. Specializing in
+									React, Next.js, Node.js, and modern web technologies.
+								</p>
+							</div>
+							<div class="exp-item">
+								<div class="exp-item__header">
+									<span class="exp-item__role">SOFTWARE ENGINEER</span>
+									<span class="exp-item__period">2020 – 2022</span>
+								</div>
+								<p class="exp-item__desc">
+									Developed and maintained web applications, REST APIs, and internal tools for a fintech
+									company.
+								</p>
+							</div>
+							<div class="exp-item">
+								<div class="exp-item__header">
+									<span class="exp-item__role">JUNIOR WEB DEVELOPER</span>
+									<span class="exp-item__period">2019 – 2020</span>
+								</div>
+								<p class="exp-item__desc">
+									Built responsive websites and apps for various clients. Focused on frontend development
+									and CMS integration.
+								</p>
+							</div>
+						</div>
+
+						<div class="resume-block">
+							<h3 class="resume-block__title">SKILLS</h3>
+							<div class="skills-group">
+								<span class="skills-group__label">Languages</span>
+								<div class="skills-group__tags">
+									<span class="tag">TypeScript</span>
+									<span class="tag">JavaScript</span>
+									<span class="tag">Python</span>
+									<span class="tag">Rust</span>
+									<span class="tag">SQL</span>
+								</div>
+							</div>
+							<div class="skills-group">
+								<span class="skills-group__label">Frameworks</span>
+								<div class="skills-group__tags">
+									<span class="tag">React</span>
+									<span class="tag">Next.js</span>
+									<span class="tag">Node.js</span>
+									<span class="tag">Express</span>
+									<span class="tag">Tailwind CSS</span>
+								</div>
+							</div>
+							<div class="skills-group">
+								<span class="skills-group__label">Tools</span>
+								<div class="skills-group__tags">
+									<span class="tag">Git</span>
+									<span class="tag">Docker</span>
+									<span class="tag">AWS</span>
+									<span class="tag">Vercel</span>
+									<span class="tag">PostgreSQL</span>
+									<span class="tag">Prisma</span>
+								</div>
+							</div>
+							<div class="skills-group">
+								<span class="skills-group__label">Other</span>
+								<div class="skills-group__tags">
+									<span class="tag">REST APIs</span>
+									<span class="tag">GraphQL</span>
+									<span class="tag">tRPC</span>
+									<span class="tag">React Query</span>
+									<span class="tag">Testing Library</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="resume-block">
+							<h3 class="resume-block__title">SELECTED PROJECTS</h3>
+							<div class="project-list">
+								<a class="project-list__item" href="/projects">nextauth-starter</a>
+								<a class="project-list__item" href="/projects">saas-kit</a>
+								<a class="project-list__item" href="/projects">personal-website</a>
+							</div>
+						</div>
+
+						<div class="resume-block">
+							<h3 class="resume-block__title">CERTIFICATIONS</h3>
+							<div class="cert-list">
+								<span class="cert-item">AWS Certified Cloud Practitioner</span>
+								<span class="cert-item">MongoDB Associate Developer</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</SiteLayout>
+
+<style>
+	.resume-section {
+		padding: 64px 0 96px;
+	}
+
+	.resume-layout {
+		display: grid;
+		grid-template-columns: 35% 1fr;
+		gap: 64px;
+		align-items: start;
+	}
+
+	.resume-left {
+		position: sticky;
+		top: calc(var(--nav-height) + 32px);
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.resume-name {
+		font-size: 36px;
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+
+	.resume-title {
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--accent);
+		margin-top: 8px;
+	}
+
+	.resume-tagline {
+		font-size: 14px;
+		line-height: 1.6;
+		color: var(--text-secondary);
+		margin-top: 12px;
+	}
+
+	.resume-contact {
+		border: 1px solid var(--border);
+	}
+
+	.resume-contact__item {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 12px 16px;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.resume-contact__item:last-child {
+		border-bottom: none;
+	}
+
+	.resume-contact__label {
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--text-tertiary);
+	}
+
+	.resume-contact__value {
+		font-size: 13px;
+		color: var(--text-secondary);
+		font-family: var(--font-mono);
+	}
+
+	.resume-contact__value a:hover {
+		color: var(--accent);
+	}
+
+	.resume-education {
+		border: 1px solid var(--border);
+		padding: 20px;
+	}
+
+	.resume-education__label {
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--text-tertiary);
+		margin-bottom: 12px;
+	}
+
+	.resume-education__degree {
+		font-size: 14px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+		margin-bottom: 6px;
+	}
+
+	.resume-education__school {
+		font-size: 13px;
+		color: var(--text-secondary);
+	}
+
+	.resume-right {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+
+	.resume-block__title {
+		font-size: 14px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-secondary);
+		padding-bottom: 16px;
+		border-bottom: 1px solid var(--border-strong);
+	}
+
+	.exp-item {
+		padding: 24px 0;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.exp-item:last-child {
+		border-bottom: none;
+	}
+
+	.exp-item__header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 10px;
+	}
+
+	.exp-item__role {
+		font-size: 16px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+	}
+
+	.exp-item__period {
+		font-size: 12px;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-tertiary);
+		white-space: nowrap;
+	}
+
+	.exp-item__desc {
+		font-size: 14px;
+		line-height: 1.7;
+		color: var(--text-secondary);
+	}
+
+	.skills-group {
+		padding: 20px 0;
+		border-bottom: 1px solid var(--border);
+		display: grid;
+		grid-template-columns: 160px 1fr;
+		gap: 16px;
+	}
+
+	.skills-group:last-child {
+		border-bottom: none;
+	}
+
+	.skills-group__label {
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-tertiary);
+		padding-top: 4px;
+	}
+
+	.skills-group__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.project-list__item {
+		padding: 16px 0;
+		border-bottom: 1px solid var(--border);
+		font-size: 14px;
+		font-weight: 600;
+		font-family: var(--font-mono);
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.project-list__item:last-child {
+		border-bottom: none;
+	}
+
+	.project-list__item::before {
+		content: '→';
+		color: var(--accent);
+	}
+
+	.cert-item {
+		padding: 16px 0;
+		border-bottom: 1px solid var(--border);
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--text-secondary);
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.cert-item:last-child {
+		border-bottom: none;
+	}
+
+	.cert-item::before {
+		content: '✓';
+		color: var(--accent);
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	@media (max-width: 1024px) {
+		.resume-layout {
+			grid-template-columns: 1fr;
+			gap: 48px;
+		}
+
+		.resume-left {
+			position: static;
+		}
+
+		.skills-group {
+			grid-template-columns: 1fr;
+			gap: 10px;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.exp-item__header {
+			flex-direction: column;
+			gap: 4px;
+		}
+	}
+</style>

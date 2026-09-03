@@ -1,0 +1,282 @@
+<!--
+Canvas: 1280px max-width, responsive desktop-first
+Design given: Projects portfolio page — 3-column grid on desktop, 2-col tablet, 1-col mobile
+Asset map:
+  [@image:#2] → project 1 & 4 thumbnails, 16:10 aspect, cover
+  [@image:#3] → project 2 & 5 thumbnails, 16:10 aspect, cover
+  [@image:#4] → project 3 & 6 thumbnails, 16:10 aspect, cover
+Palette: all given via shared.css variables
+Typography: Inter 900 page title, Inter 700 card titles
+Content map: all 6 projects verbatim
+Assumptions: 3-column grid with 24px gaps; card padding 0 with inner padding for text
+QA risks: 3-column grid may be tight at 1024px → switch to 2-col at 1024px
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — JasonSubmara</title>
+  <link rel="stylesheet" href="./shared.css">
+  <style>
+    /* ── Page header ── */
+    .page-header {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .page-header__label {
+      margin-bottom: 16px;
+    }
+
+    .page-header__subtitle {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+
+    /* ── Projects grid ── */
+    .projects-section {
+      padding: 64px 0 96px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-card__thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .project-card__thumb img {
+      transform: scale(1.03);
+    }
+
+    .project-card__body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card__title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+    }
+
+    .project-card__desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .project-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./index.html" class="nav__logo">submara</a>
+      <div class="nav__links">
+        <a href="./index.html">HOME</a>
+        <a href="./article.html">BLOG</a>
+        <a href="./projects.html" class="active">PROJECTS</a>
+        <a href="./notes.html">NOTES</a>
+        <a href="./about.html">ABOUT</a>
+        <a href="./about.html#contact">CONTACT</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="nav__overlay">
+    <button class="nav__overlay-close" aria-label="Close menu">×</button>
+    <a href="./index.html">HOME</a>
+    <a href="./article.html">BLOG</a>
+    <a href="./projects.html" class="active">PROJECTS</a>
+    <a href="./notes.html">NOTES</a>
+    <a href="./about.html">ABOUT</a>
+    <a href="./about.html#contact">CONTACT</a>
+  </div>
+
+  <div class="page-wrapper">
+    <main>
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="container">
+          <p class="label page-header__label">PROJECTS</p>
+          <h1 class="page-title">Projects</h1>
+          <p class="page-header__subtitle">A COLLECTION OF THINGS I'VE BUILT. EACH PROJECT REPRESENTS A PROBLEM I WANTED TO SOLVE, A SKILL I WANTED TO SHARPEN, OR AN IDEA I WANTED TO BRING TO LIFE.</p>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <section class="projects-section">
+        <div class="container">
+          <div class="projects-grid">
+
+            <a href="#" class="project-card">
+              <div class="project-card__thumb">
+                <img src="https://a.lovart.ai/artifacts/agent/DSLvboJg2AKzTrNP.png" alt="nextauth-starter">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">nextauth-starter</h3>
+                <p class="project-card__desc">A production-ready Next.js starter template with authentication, RBAC, and email verification.</p>
+                <div class="project-card__tags">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">Prisma</span>
+                  <span class="tag">Tailwind CSS</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="#" class="project-card">
+              <div class="project-card__thumb">
+                <img src="https://a.lovart.ai/artifacts/agent/OTSLmqllNjO3v1Zf.png" alt="saas-kit">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">saas-kit</h3>
+                <p class="project-card__desc">SaaS boilerplate with billing, teams, roles, and analytics.</p>
+                <div class="project-card__tags">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">Stripe</span>
+                  <span class="tag">Tailwind CSS</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="#" class="project-card">
+              <div class="project-card__thumb">
+                <img src="https://a.lovart.ai/artifacts/agent/2SMR4lS8SFEaBSMn.png" alt="personal-website">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">personal-website</h3>
+                <p class="project-card__desc">My personal website and blog built with Next.js and MDX.</p>
+                <div class="project-card__tags">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">MDX</span>
+                  <span class="tag">Tailwind CSS</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="#" class="project-card">
+              <div class="project-card__thumb">
+                <img src="https://a.lovart.ai/artifacts/agent/DSLvboJg2AKzTrNP.png" alt="devlink">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">devlink</h3>
+                <p class="project-card__desc">A platform for developers to connect, share, and collaborate.</p>
+                <div class="project-card__tags">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">Socket.IO</span>
+                  <span class="tag">Prisma</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="#" class="project-card">
+              <div class="project-card__thumb">
+                <img src="https://a.lovart.ai/artifacts/agent/OTSLmqllNjO3v1Zf.png" alt="ai-chat">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">ai-chat</h3>
+                <p class="project-card__desc">Real-time AI chat application with conversation history and streaming responses.</p>
+                <div class="project-card__tags">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">OpenAI</span>
+                  <span class="tag">Prisma</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="#" class="project-card">
+              <div class="project-card__thumb">
+                <img src="https://a.lovart.ai/artifacts/agent/2SMR4lS8SFEaBSMn.png" alt="code-snippets">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">code-snippets</h3>
+                <p class="project-card__desc">A collection of useful code snippets for full-stack developers.</p>
+                <div class="project-card__tags">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">SQL</span>
+                </div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__copy">© 2024 JasonSubmara. All rights reserved.</p>
+        <a href="#" class="btn btn--sm back-to-top">BACK TO TOP</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./shared.js"></script>
+</body>
+</html>

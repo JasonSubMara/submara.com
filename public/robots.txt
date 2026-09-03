@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://submara.com/sitemap-index.xml

@@ -1,0 +1,62 @@
+---
+import { navLinks } from '../data/site';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string) {
+	if (href.includes('#')) return false;
+	if (href === '/') return pathname === '/';
+	return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<nav class="nav">
+	<div class="nav__inner">
+		<a href="/" class="nav__logo">submara</a>
+		<div class="nav__links">
+			{
+				navLinks.map((link) => (
+					<a href={link.href} class:list={{ active: isActive(link.href) }}>
+						{link.label}
+					</a>
+				))
+			}
+		</div>
+		<button class="nav__hamburger" type="button" aria-label="Open menu">
+			<span></span><span></span><span></span>
+		</button>
+	</div>
+</nav>
+
+<div class="nav__overlay" id="nav-overlay">
+	<button class="nav__overlay-close" type="button" aria-label="Close menu">×</button>
+	{
+		navLinks.map((link) => (
+			<a href={link.href} class:list={{ active: isActive(link.href) }}>
+				{link.label}
+			</a>
+		))
+	}
+</div>
+
+<script>
+	const hamburger = document.querySelector('.nav__hamburger');
+	const overlay = document.getElementById('nav-overlay');
+	const closeBtn = document.querySelector('.nav__overlay-close');
+
+	function openMenu() {
+		overlay?.classList.add('open');
+		document.body.style.overflow = 'hidden';
+	}
+
+	function closeMenu() {
+		overlay?.classList.remove('open');
+		document.body.style.overflow = '';
+	}
+
+	hamburger?.addEventListener('click', openMenu);
+	closeBtn?.addEventListener('click', closeMenu);
+	overlay?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', closeMenu);
+	});
+</script>

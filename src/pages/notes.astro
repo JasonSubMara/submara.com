@@ -1,0 +1,101 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { SITE_TITLE } from '../consts';
+import { notes } from '../data/site';
+---
+
+<SiteLayout title={`Notes | ${SITE_TITLE}`} description="Short notes by JasonSubmara">
+	<main>
+		<div class="page-header">
+			<div class="container">
+				<p class="label page-header__label">NOTES</p>
+				<h1 class="page-title">Notes</h1>
+				<p class="page-header__subtitle">
+					THOUGHTS, IDEAS, AND OBSERVATIONS. MOSTLY SHORT FORM, NO OVERTHINKING.
+				</p>
+			</div>
+		</div>
+
+		<section class="notes-section">
+			<div class="container">
+				<div class="notes-timeline">
+					{
+						notes.map((note) => (
+							<div class="note-entry" id={`note-${note.num}`}>
+								<div class="note-entry__date-col">
+									<span class="note-entry__date">{note.date}</span>
+									<span class="note-entry__num">{note.num}</span>
+								</div>
+								<div class="note-entry__content">
+									<h2 class="note-entry__title">{note.title}</h2>
+									<p class="note-entry__body">{note.body}</p>
+								</div>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+	</main>
+</SiteLayout>
+
+<style>
+	.notes-section {
+		padding: 64px 0 96px;
+	}
+
+	.note-entry {
+		display: grid;
+		grid-template-columns: 180px 1fr;
+		gap: 48px;
+		padding: 40px 0;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.note-entry:first-child {
+		border-top: 1px solid var(--border);
+	}
+
+	.note-entry__date {
+		font-size: 12px;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-tertiary);
+		display: block;
+	}
+
+	.note-entry__num {
+		font-size: 48px;
+		font-weight: 900;
+		color: var(--border-strong);
+		line-height: 1;
+		margin-top: 8px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.note-entry__title {
+		font-size: 22px;
+		font-weight: 700;
+		line-height: 1.3;
+		margin-bottom: 12px;
+	}
+
+	.note-entry__body {
+		font-size: 16px;
+		line-height: 1.7;
+		color: var(--text-secondary);
+	}
+
+	@media (max-width: 768px) {
+		.note-entry {
+			grid-template-columns: 1fr;
+			gap: 16px;
+			padding: 32px 0;
+		}
+
+		.note-entry__num {
+			display: none;
+		}
+	}
+</style>

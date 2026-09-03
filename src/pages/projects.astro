@@ -1,0 +1,126 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { SITE_TITLE } from '../consts';
+import { allProjects } from '../data/site';
+---
+
+<SiteLayout title={`Projects | ${SITE_TITLE}`} description="Projects by JasonSubmara">
+	<main>
+		<div class="page-header">
+			<div class="container">
+				<p class="label page-header__label">PROJECTS</p>
+				<h1 class="page-title">Projects</h1>
+				<p class="page-header__subtitle">
+					A COLLECTION OF THINGS I'VE BUILT. EACH PROJECT REPRESENTS A PROBLEM I WANTED TO SOLVE, A
+					SKILL I WANTED TO SHARPEN, OR AN IDEA I WANTED TO BRING TO LIFE.
+				</p>
+			</div>
+		</div>
+
+		<section class="projects-section">
+			<div class="container">
+				<div class="projects-grid">
+					{
+						allProjects.map((project) => (
+							<a href={project.href} class="project-card">
+								<div class="project-card__thumb">
+									<img src={project.image} alt={project.title} />
+								</div>
+								<div class="project-card__body">
+									<h3 class="project-card__title">{project.title}</h3>
+									<p class="project-card__desc">{project.description}</p>
+									<div class="project-card__tags">
+										{project.stack.map((tag) => (
+											<span class="tag">{tag}</span>
+										))}
+									</div>
+								</div>
+							</a>
+						))
+					}
+				</div>
+			</div>
+		</section>
+	</main>
+</SiteLayout>
+
+<style>
+	.projects-section {
+		padding: 64px 0 96px;
+	}
+
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+	}
+
+	.project-card {
+		background: var(--bg-surface);
+		border: 1px solid var(--border);
+		display: flex;
+		flex-direction: column;
+		transition: border-color 0.15s ease;
+	}
+
+	.project-card:hover {
+		border-color: var(--border-strong);
+	}
+
+	.project-card:hover .project-card__thumb img {
+		transform: scale(1.03);
+	}
+
+	.project-card__thumb {
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.project-card__thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.3s ease;
+	}
+
+	.project-card__body {
+		padding: 24px;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.project-card__title {
+		font-size: 20px;
+		font-weight: 700;
+		font-family: var(--font-mono);
+		margin-bottom: 10px;
+	}
+
+	.project-card__desc {
+		font-size: 14px;
+		line-height: 1.6;
+		color: var(--text-secondary);
+		flex: 1;
+		margin-bottom: 16px;
+	}
+
+	.project-card__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	@media (max-width: 1024px) {
+		.projects-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 768px) {
+		.projects-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
