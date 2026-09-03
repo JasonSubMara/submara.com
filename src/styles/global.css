@@ -417,7 +417,6 @@ main {
 .prose h2 {
 	font-size: 24px;
 	font-weight: 700;
-	text-transform: uppercase;
 	letter-spacing: 0.02em;
 	color: var(--text-primary);
 	margin: 48px 0 20px;
@@ -480,6 +479,39 @@ main {
 
 .prose strong {
 	color: var(--text-primary);
+}
+
+.prose blockquote {
+	border-left: 2px solid var(--accent);
+	padding-left: 16px;
+	margin: 24px 0;
+	color: var(--text-secondary);
+}
+
+.prose img {
+	margin: 24px 0;
+	border: 1px solid var(--border);
+}
+
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 24px 0;
+	font-size: 14px;
+}
+
+.prose th,
+.prose td {
+	border: 1px solid var(--border);
+	padding: 10px 12px;
+	text-align: left;
+	color: var(--text-secondary);
+	vertical-align: top;
+}
+
+.prose th {
+	color: var(--text-primary);
+	font-weight: 700;
 }
 
 @media (max-width: 768px) {
