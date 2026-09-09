@@ -1,19 +1,18 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
 import { SITE_TITLE } from '../consts';
+import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<SiteLayout title={`404 | ${SITE_TITLE}`} description="Page not found">
+<SiteLayout title={`页面未找到 — ${SITE_TITLE}`} description="页面未找到">
 	<main>
-		<div class="page-header">
-			<div class="container">
-				<p class="label page-header__label">404</p>
-				<h1 class="page-title">Not Found</h1>
-				<p class="page-header__subtitle">THIS PAGE DOES NOT EXIST, OR IT MOVED.</p>
-				<p style="margin-top: 32px;">
-					<a href="/" class="btn">BACK HOME</a>
-				</p>
+		<div class="wrap">
+			<div class="ph">
+				<h1>404</h1>
+				<p>这个页面不存在，或已经搬家了。</p>
 			</div>
+			<p style="padding-bottom: 4rem;">
+				<a href="/" class="btn-p">返回主页</a>
+			</p>
 		</div>
 	</main>
 </SiteLayout>

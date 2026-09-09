@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="zh-CN" data-lvt-canonical="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JasonSubmara — 前端开发工程师</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#F5F2ED;
+  --fg:#1A1A1A;
+  --muted:#6B6B6B;
+  --accent:#4A4A4A;
+  --border:#E0DDD6;
+  --hover:#EDE9E2;
+  --btn:#1A1A1A;
+  --btnfg:#F5F2ED;
+  --surface:#FDFBF8;
+  --nav-h:64px;
+  --serif:Georgia,"Noto Serif SC","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"Consolas","Courier New",monospace;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+}
+
+img{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--fg)}
+
+/* NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-h);
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1rem,5vw,3rem);
+}
+.nav-logo img{height:40px;width:auto;object-fit:contain}
+.nav-links{display:flex;gap:clamp(.75rem,2.5vw,1.75rem);list-style:none}
+.nav-links a{
+  font-size:.875rem;font-weight:500;color:var(--muted);
+  padding-bottom:2px;border-bottom:1.5px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--fg);border-color:var(--fg)}
+
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--fg)}
+
+/* MAIN */
+main{padding-top:var(--nav-h)}
+.page{display:none;min-height:calc(100vh - var(--nav-h))}
+.page.active{display:block}
+
+/* CONTAINER */
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,5vw,3rem)}
+
+/* PAGE HEADER */
+.ph{padding:3.5rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+.ph h1{font-family:var(--serif);font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.ph p{margin-top:.6rem;color:var(--muted);font-size:.9rem}
+
+/* SECTION TITLE */
+.stitle{font-family:var(--serif);font-size:1.4rem;font-weight:700;letter-spacing:-.01em;margin-bottom:1.25rem}
+
+/* BADGE */
+.badge{
+  display:inline-block;font-family:var(--mono);font-size:.65rem;font-weight:500;
+  color:var(--muted);background:var(--hover);border:1px solid var(--border);
+  padding:.1em .45em;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;margin-left:.4rem;
+}
+
+/* HERO */
+.hero{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:clamp(3rem,8vh,6rem) clamp(1rem,5vw,3rem);
+  min-height:calc(80vh - var(--nav-h));
+}
+.hero-logo{margin-bottom:2rem}
+.hero-logo img{height:clamp(90px,12vw,140px);width:auto;object-fit:contain;margin:0 auto}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(1.6rem,4.5vw,3rem);font-weight:700;
+  letter-spacing:-.03em;line-height:1.15;max-width:680px;margin-bottom:1rem;
+}
+.hero-sub{font-size:clamp(.9rem,1.8vw,1.1rem);color:var(--muted);letter-spacing:.02em;margin-bottom:2.25rem}
+.cta{display:flex;gap:.875rem;justify-content:center;flex-wrap:wrap}
+.btn-p{
+  display:inline-block;background:var(--btn);color:var(--btnfg);
+  font-size:.875rem;font-weight:500;padding:.7rem 1.6rem;
+  border:1.5px solid var(--btn);letter-spacing:.03em;
+  transition:background .15s,color .15s;cursor:pointer;
+}
+.btn-p:hover{background:transparent;color:var(--fg)}
+.btn-s{
+  display:inline-block;background:transparent;color:var(--fg);
+  font-size:.875rem;font-weight:500;padding:.7rem 1.6rem;
+  border:1.5px solid var(--border);letter-spacing:.03em;
+  transition:border-color .15s,background .15s;cursor:pointer;
+}
+.btn-s:hover{border-color:var(--fg);background:var(--hover)}
+
+/* HOME SECTIONS */
+.hs{padding:3.5rem 0;border-top:1px solid var(--border)}
+.hs-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.75rem}
+.hs-head a{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:1px}
+.hs-head a:hover{color:var(--fg);border-color:var(--fg)}
+
+/* PROJECT CARDS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.pcard{
+  background:var(--surface);border:1px solid var(--border);overflow:hidden;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(26,26,26,.08);background:var(--hover)}
+.cover{width:100%;aspect-ratio:16/9;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.pcard:hover .cover img{transform:scale(1.03)}
+.cbody{padding:1.1rem 1.1rem 1.4rem}
+.ctitle{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.01em}
+.cdesc{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:.875rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-family:var(--mono);font-size:.72rem;color:var(--accent);background:var(--bg);border:1px solid var(--border);padding:.18em .55em;letter-spacing:.02em}
+
+/* BLOG LIST */
+.blist{display:flex;flex-direction:column}
+.bitem{
+  padding:1.5rem 0;border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;
+}
+.bitem:first-child{border-top:1px solid var(--border)}
+.btitle{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:.35rem;letter-spacing:-.01em;cursor:pointer}
+.btitle:hover{color:var(--accent)}
+.bexcerpt{font-size:.85rem;color:var(--muted);line-height:1.6}
+.bdate{font-family:var(--mono);font-size:.75rem;color:var(--muted);white-space:nowrap;padding-top:.15rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;padding-bottom:4rem}
+.bio{font-size:.95rem;line-height:1.85}
+.bio p{margin-bottom:.875rem}
+.slabel{
+  font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:.875rem;
+  padding-bottom:.4rem;border-bottom:1px solid var(--border);
+}
+.tech-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:2rem}
+.ttag{
+  font-family:var(--mono);font-size:.78rem;color:var(--fg);
+  background:var(--surface);border:1px solid var(--border);
+  padding:.3em .75em;transition:background .15s,border-color .15s;
+}
+.ttag:hover{background:var(--hover);border-color:var(--accent)}
+.clist{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.clist li{display:flex;align-items:center;gap:.65rem;font-size:.875rem}
+.clabel{font-family:var(--mono);font-size:.7rem;color:var(--muted);min-width:2.5rem;letter-spacing:.05em}
+
+/* LINKS */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem;padding-bottom:4rem}
+.lcard{
+  display:block;background:var(--surface);border:1px solid var(--border);padding:1.4rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(26,26,26,.07);background:var(--hover)}
+.lname{font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--fg);margin-bottom:.4rem}
+.lurl{font-family:var(--mono);font-size:.72rem;color:var(--muted);word-break:break-all}
+.larrow{display:inline-block;margin-top:.875rem;font-size:.78rem;color:var(--muted);transition:color .15s,transform .15s}
+.lcard:hover .larrow{color:var(--fg);transform:translateX(3px)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.75rem clamp(1rem,5vw,3rem);text-align:center}
+footer p{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.02em}
+
+/* RESPONSIVE */
+@media(max-width:1023px){
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+}
+@media(max-width:767px){
+  .nav-links{
+    display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+    background:var(--bg);border-bottom:1px solid var(--border);
+    flex-direction:column;gap:0;padding:.4rem 0;z-index:99;
+  }
+  .nav-links.open{display:flex}
+  .nav-links li{border-bottom:1px solid var(--border)}
+  .nav-links li:last-child{border-bottom:none}
+  .nav-links a{display:block;padding:.85rem clamp(1rem,5vw,3rem);border-bottom:none}
+  .nav-links a.active{background:var(--hover);border-bottom:none}
+  .nav-toggle{display:flex}
+  .grid3{grid-template-columns:1fr}
+  .bitem{grid-template-columns:1fr}
+  .bdate{order:-1}
+  .hero{padding:2.5rem 1rem 2rem;min-height:auto}
+  .lgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .lgrid{grid-template-columns:1fr}
+  .cta{flex-direction:column;align-items:center}
+  .btn-p,.btn-s{width:100%;max-width:260px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" data-lvt-eid="79847aff5f">
+  <div class="nav-logo" data-lvt-eid="d17a2de0d1">
+    <img data-src="https://a.lovart.ai/artifacts/user/nYBmHg4NJ1ENY5Xa.png" alt="JasonSubmara Logo" width="40" height="40" style="background:var(--hover)" data-lvt-eid="bae189c577">
+  </div>
+  <button class="nav-toggle" id="nt" aria-label="菜单" aria-expanded="false" data-lvt-eid="ba1caaeff3">
+    <span data-lvt-eid="1ef470a89f"></span><span data-lvt-eid="833ba82cc2"></span><span data-lvt-eid="dfc9adf7e2"></span>
+  </button>
+  <ul class="nav-links" id="nl" data-lvt-eid="f6d9ed3a16">
+    <li data-lvt-eid="b9d30b3d52"><a href="#" data-p="home" class="active" data-lvt-eid="b0605e595c">主页</a></li>
+    <li data-lvt-eid="1b4c44fdaf"><a href="#" data-p="blog" data-lvt-eid="d8e7df5fe0">博客</a></li>
+    <li data-lvt-eid="e4e430dd04"><a href="#" data-p="projects" data-lvt-eid="b1972811ff">项目</a></li>
+    <li data-lvt-eid="e37a7fe8ef"><a href="#" data-p="about" data-lvt-eid="0791d502a3">关于</a></li>
+    <li data-lvt-eid="662d86397b"><a href="#" data-p="links" data-lvt-eid="0f449b89a5">友链</a></li>
+  </ul>
+</nav>
+
+<main data-lvt-eid="2443975182">
+
+<!-- HOME -->
+<section id="home" class="page active" data-lvt-eid="00eef8dfda">
+  <div class="hero" data-lvt-eid="edbc57c5a3">
+    <div class="hero-logo" data-lvt-eid="6bf25586bc">
+      <img data-src="https://a.lovart.ai/artifacts/user/nYBmHg4NJ1ENY5Xa.png" alt="JasonSubmara 签名 Logo — 花押字母 J，草书 Jasonsubmara，底部标语 CREATIVE · DESIGN · STORY" width="140" height="140" style="background:var(--hover)" data-lvt-eid="eae8e50e1c">
+    </div>
+    <h1 data-lvt-eid="5812e5e7db">用代码构建有温度的数字体验</h1>
+    <p class="hero-sub" data-lvt-eid="879aec98c5">前端开发工程师 / 创意技术工作者</p>
+    <div class="cta" data-lvt-eid="d2821f0be1">
+      <a href="#" class="btn-p" data-p="projects" data-lvt-eid="a8794b59e9">查看项目</a>
+      <a href="#" class="btn-s" data-p="blog" data-lvt-eid="4f42ee8752">阅读博客</a>
+    </div>
+  </div>
+
+  <div class="wrap" data-lvt-eid="53b0d0cbe2">
+    <div class="hs" data-lvt-eid="8f70e9ba8b">
+      <div class="hs-head" data-lvt-eid="f6d16eb30b">
+        <h2 class="stitle" data-lvt-eid="4dc6f70252">精选项目</h2>
+        <a href="#" data-p="projects" data-lvt-eid="f38a77ec9e">查看全部 →</a>
+      </div>
+      <div class="grid3" data-lvt-eid="3f58a06230">
+        <article class="pcard" data-lvt-eid="5bf0aeabca">
+          <div class="cover" data-lvt-eid="d6fa5e87e6"><img data-src="https://a.lovart.ai/artifacts/agent/jWafvq0cDB2zigMt.png" alt="数据洞察平台" style="background:var(--hover)" data-lvt-eid="78811571aa"></div>
+          <div class="cbody" data-lvt-eid="e6295e9022">
+            <h3 class="ctitle" data-lvt-eid="12da12fe94">数据洞察平台<span class="badge" data-lvt-eid="45165c2e9c">占位</span></h3>
+            <p class="cdesc" data-lvt-eid="15fb0cc313">占位项目：一个企业级数据可视化仪表盘，支持实时数据监控与自定义报表。</p>
+            <div class="tags" data-lvt-eid="e38b8eabf2"><span class="tag" data-lvt-eid="c5f44b1c8e">React</span><span class="tag" data-lvt-eid="e64a0ecf04">D3.js</span><span class="tag" data-lvt-eid="d312fc3766">TypeScript</span></div>
+          </div>
+        </article>
+        <article class="pcard" data-lvt-eid="a8c9302b54">
+          <div class="cover" data-lvt-eid="61ec4571ef"><img data-src="https://a.lovart.ai/artifacts/agent/4pTPN2OuOZCkhHD4.png" alt="内容创作工具" style="background:var(--hover)" data-lvt-eid="cc53953c3c"></div>
+          <div class="cbody" data-lvt-eid="7f3061f352">
+            <h3 class="ctitle" data-lvt-eid="7e2f74c079">内容创作工具<span class="badge" data-lvt-eid="809cb11e57">占位</span></h3>
+            <p class="cdesc" data-lvt-eid="0f856c1af1">占位项目：面向创作者的内容管理与发布平台，注重编辑体验与协作流程。</p>
+            <div class="tags" data-lvt-eid="d6710b1315"><span class="tag" data-lvt-eid="ca8c4a73b8">Next.js</span><span class="tag" data-lvt-eid="72b1c5d214">Prisma</span><span class="tag" data-lvt-eid="e009e18f32">Tailwind CSS</span></div>
+          </div>
+        </article>
+        <article class="pcard" data-lvt-eid="bd0dee83b8">
+          <div class="cover" data-lvt-eid="3843d8b118"><img data-src="https://a.lovart.ai/artifacts/agent/MvMptY8kyoBCY8Fv.png" alt="效率工具套件" style="background:var(--hover)" data-lvt-eid="38df51940d"></div>
+          <div class="cbody" data-lvt-eid="f7ea761e91">
+            <h3 class="ctitle" data-lvt-eid="43b8e4f48c">效率工具套件<span class="badge" data-lvt-eid="6b38e6393d">占位</span></h3>
+            <p class="cdesc" data-lvt-eid="2dc06f7536">占位项目：一套提升团队效率的轻量级工具应用，聚焦交互细节与可访问性。</p>
+            <div class="tags" data-lvt-eid="552b309ee8"><span class="tag" data-lvt-eid="c70bd47ba7">Vue 3</span><span class="tag" data-lvt-eid="84849a53c3">Vite</span><span class="tag" data-lvt-eid="11cbb6b61c">Pinia</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="hs" data-lvt-eid="9756d74e0c">
+      <div class="hs-head" data-lvt-eid="94f893e4d6">
+        <h2 class="stitle" data-lvt-eid="ca9fbdea08">最新文章</h2>
+        <a href="#" data-p="blog" data-lvt-eid="6adaef46b3">查看全部 →</a>
+      </div>
+      <div class="blist" data-lvt-eid="7b5e945c84">
+        <article class="bitem" data-lvt-eid="48b4909966">
+          <div data-lvt-eid="27fa861df0">
+            <h3 class="btitle" data-lvt-eid="70437441f8">《React 18 并发模式实践笔记》<span class="badge" data-lvt-eid="82787dbe7b">草稿</span></h3>
+            <p class="bexcerpt" data-lvt-eid="fd2eaa68db">占位文章：探索 React 18 中 Suspense 与并发渲染在前端项目中的实际应用与性能优化思路。</p>
+          </div>
+          <time class="bdate" datetime="2026-08-15" data-lvt-eid="eec585e093">2026-08-15</time>
+        </article>
+        <article class="bitem" data-lvt-eid="c971129e47">
+          <div data-lvt-eid="e8852d7d03">
+            <h3 class="btitle" data-lvt-eid="341e699cb5">《用 TypeScript 构建可维护的前端架构》<span class="badge" data-lvt-eid="425423b848">草稿</span></h3>
+            <p class="bexcerpt" data-lvt-eid="0a033de2b0">占位文章：分享在大型前端项目中使用 TypeScript 进行类型设计与模块拆分的经验。</p>
+          </div>
+          <time class="bdate" datetime="2026-07-22" data-lvt-eid="b405628d12">2026-07-22</time>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <footer data-lvt-eid="71c7b858f6"><p data-lvt-eid="16547eb56d">© 2026 JasonSubmara. 本站为个人作品集模板，部分内容为占位草稿。</p></footer>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="page" data-lvt-eid="02ba02b105">
+  <div class="wrap" data-lvt-eid="81966aa04a">
+    <div class="ph" data-lvt-eid="c12582fc62">
+      <h1 data-lvt-eid="9369c9768a">博客</h1>
+      <p data-lvt-eid="08f5244137">技术笔记与思考记录 <span class="badge" data-lvt-eid="c6f7860421">草稿内容</span></p>
+    </div>
+    <div class="blist" style="padding-bottom:4rem" data-lvt-eid="bf464923d6">
+      <article class="bitem" data-lvt-eid="545e6ea70d">
+        <div data-lvt-eid="20d8bcc5f5">
+          <h2 class="btitle" data-lvt-eid="76ebdc9bff">《React 18 并发模式实践笔记》<span class="badge" data-lvt-eid="cb2891580b">草稿</span></h2>
+          <p class="bexcerpt" data-lvt-eid="b316561d6c">占位文章：探索 React 18 中 Suspense 与并发渲染在前端项目中的实际应用与性能优化思路。</p>
+        </div>
+        <time class="bdate" datetime="2026-08-15" data-lvt-eid="02dcd84dbe">2026-08-15</time>
+      </article>
+      <article class="bitem" data-lvt-eid="ff64eccccd">
+        <div data-lvt-eid="2c329505aa">
+          <h2 class="btitle" data-lvt-eid="98b70163fe">《用 TypeScript 构建可维护的前端架构》<span class="badge" data-lvt-eid="a9b1422cae">草稿</span></h2>
+          <p class="bexcerpt" data-lvt-eid="991153736e">占位文章：分享在大型前端项目中使用 TypeScript 进行类型设计与模块拆分的经验。</p>
+        </div>
+        <time class="bdate" datetime="2026-07-22" data-lvt-eid="76fedb69dc">2026-07-22</time>
+      </article>
+      <article class="bitem" data-lvt-eid="0cbc8ccb05">
+        <div data-lvt-eid="6a3bcbf274">
+          <h2 class="btitle" data-lvt-eid="30490c6834">《设计系统与组件库的工程化思考》<span class="badge" data-lvt-eid="cd389d3fee">草稿</span></h2>
+          <p class="bexcerpt" data-lvt-eid="00cc467f3a">占位文章：从工程化角度思考设计系统的构建、版本管理与团队协作流程。</p>
+        </div>
+        <time class="bdate" datetime="2026-06-30" data-lvt-eid="0127971f5f">2026-06-30</time>
+      </article>
+    </div>
+  </div>
+  <footer data-lvt-eid="b11249cc97"><p data-lvt-eid="3c3437edfd">© 2026 JasonSubmara. 本站为个人作品集模板，部分内容为占位草稿。</p></footer>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="page" data-lvt-eid="325492a2cf">
+  <div class="wrap" data-lvt-eid="006037e03d">
+    <div class="ph" data-lvt-eid="c51a02f2ab">
+      <h1 data-lvt-eid="e5548c10d7">项目</h1>
+      <p data-lvt-eid="47ef615b42">精选开发作品 <span class="badge" data-lvt-eid="adf99c4e3d">占位内容</span></p>
+    </div>
+    <div class="grid3" style="padding-bottom:4rem" data-lvt-eid="0312f9a58c">
+      <article class="pcard" data-lvt-eid="b7f030da4c">
+        <div class="cover" data-lvt-eid="739c000939"><img data-src="https://a.lovart.ai/artifacts/agent/jWafvq0cDB2zigMt.png" alt="数据洞察平台" style="background:var(--hover)" data-lvt-eid="f1906201ee"></div>
+        <div class="cbody" data-lvt-eid="d89946edea">
+          <h2 class="ctitle" data-lvt-eid="dbf852e8e4">数据洞察平台<span class="badge" data-lvt-eid="bc2517c27c">占位</span></h2>
+          <p class="cdesc" data-lvt-eid="399b7e3bea">占位项目：一个企业级数据可视化仪表盘，支持实时数据监控与自定义报表。</p>
+          <div class="tags" data-lvt-eid="8caf0e82f7"><span class="tag" data-lvt-eid="f26e9ac28d">React</span><span class="tag" data-lvt-eid="aa82da4792">D3.js</span><span class="tag" data-lvt-eid="ab68b5a73e">TypeScript</span></div>
+        </div>
+      </article>
+      <article class="pcard" data-lvt-eid="4da88d2693">
+        <div class="cover" data-lvt-eid="0d33c534c0"><img data-src="https://a.lovart.ai/artifacts/agent/4pTPN2OuOZCkhHD4.png" alt="内容创作工具" style="background:var(--hover)" data-lvt-eid="b32154c249"></div>
+        <div class="cbody" data-lvt-eid="1f9bc852f7">
+          <h2 class="ctitle" data-lvt-eid="d6e4e95983">内容创作工具<span class="badge" data-lvt-eid="ab5e1a8a78">占位</span></h2>
+          <p class="cdesc" data-lvt-eid="1cf3a8e63e">占位项目：面向创作者的内容管理与发布平台，注重编辑体验与协作流程。</p>
+          <div class="tags" data-lvt-eid="f253a703bb"><span class="tag" data-lvt-eid="c95b85f444">Next.js</span><span class="tag" data-lvt-eid="130d6e34e1">Prisma</span><span class="tag" data-lvt-eid="0bdab31356">Tailwind CSS</span></div>
+        </div>
+      </article>
+      <article class="pcard" data-lvt-eid="56d10d82ba">
+        <div class="cover" data-lvt-eid="b1a2ce539f"><img data-src="https://a.lovart.ai/artifacts/agent/MvMptY8kyoBCY8Fv.png" alt="效率工具套件" style="background:var(--hover)" data-lvt-eid="fcf278f861"></div>
+        <div class="cbody" data-lvt-eid="742af140f6">
+          <h2 class="ctitle" data-lvt-eid="7b8b286a99">效率工具套件<span class="badge" data-lvt-eid="b7e7454fd1">占位</span></h2>
+          <p class="cdesc" data-lvt-eid="32ed751976">占位项目：一套提升团队效率的轻量级工具应用，聚焦交互细节与可访问性。</p>
+          <div class="tags" data-lvt-eid="ca1937af02"><span class="tag" data-lvt-eid="5c1fdb5307">Vue 3</span><span class="tag" data-lvt-eid="417e5b13bc">Vite</span><span class="tag" data-lvt-eid="912c87325b">Pinia</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <footer data-lvt-eid="42d14aecd1"><p data-lvt-eid="319d3b9b5b">© 2026 JasonSubmara. 本站为个人作品集模板，部分内容为占位草稿。</p></footer>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page" data-lvt-eid="2294d6aa7d">
+  <div class="wrap" data-lvt-eid="941ef480f1">
+    <div class="ph" data-lvt-eid="e08951d593">
+      <h1 data-lvt-eid="178e3c036c">关于</h1>
+      <p data-lvt-eid="2ff64661d8">JasonSubmara — 前端开发工程师</p>
+    </div>
+    <div class="about-grid" data-lvt-eid="f27d5f3a48">
+      <div data-lvt-eid="7db97fd4c2">
+        <div class="slabel" data-lvt-eid="1df2117834">个人简介 <span class="badge" data-lvt-eid="c4cbfc911e">占位</span></div>
+        <div class="bio" data-lvt-eid="9c486ae343">
+          <p data-lvt-eid="329e29ce4e">占位简介：你好，我是 JasonSubmara，一名前端开发工程师。我热衷于将设计与技术结合，打造既美观又易用的数字产品。</p>
+          <p data-lvt-eid="0bff27bd95">过去几年，我参与了多个 Web 应用与创意项目的开发，专注于组件化架构、性能优化和无障碍体验。</p>
+          <p data-lvt-eid="a93958a726">欢迎通过下方的联系方式与我交流。</p>
+        </div>
+      </div>
+      <div data-lvt-eid="f947b91e45">
+        <div class="slabel" data-lvt-eid="5e4e9b6bde">技术栈</div>
+        <div class="tech-tags" data-lvt-eid="fb2167efb2">
+          <span class="ttag" data-lvt-eid="c7fc3f4d3a">React</span>
+          <span class="ttag" data-lvt-eid="dde58ed401">Vue</span>
+          <span class="ttag" data-lvt-eid="ebba2fc179">TypeScript</span>
+          <span class="ttag" data-lvt-eid="86789771e8">Node.js</span>
+          <span class="ttag" data-lvt-eid="ed3b269f0f">Next.js</span>
+          <span class="ttag" data-lvt-eid="6aed7958f9">Tailwind CSS</span>
+          <span class="ttag" data-lvt-eid="45b14509e0">Git</span>
+          <span class="ttag" data-lvt-eid="c17a1b454f">Docker</span>
+        </div>
+        <div class="slabel" data-lvt-eid="0e3d631503">联系方式</div>
+        <ul class="clist" data-lvt-eid="8652365a28">
+          <li data-lvt-eid="46301f967e"><span class="clabel" data-lvt-eid="d6b2d94720">邮箱</span><a href="mailto:jasonsubmara@gmail.com" data-lvt-eid="56edb3b177">jasonsubmara@gmail.com</a></li>
+          <li data-lvt-eid="11c2ba81c5"><span class="clabel" data-lvt-eid="a31dab3d8a">X</span><a href="https://x.com/submaraG" target="_blank" rel="noopener" data-lvt-eid="beb9dc38b3">@submaraG</a></li>
+          <li data-lvt-eid="8da6a9832c"><span class="clabel" data-lvt-eid="72d8e021ae">微信</span><span data-lvt-eid="c505ddbbdf">jasonsubmara</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer data-lvt-eid="abc2250831"><p data-lvt-eid="98ba17ab0a">© 2026 JasonSubmara. 本站为个人作品集模板，部分内容为占位草稿。</p></footer>
+</section>
+
+<!-- LINKS -->
+<section id="links" class="page" data-lvt-eid="f6ef5e61da">
+  <div class="wrap" data-lvt-eid="792214fb69">
+    <div class="ph" data-lvt-eid="bc1a312e85">
+      <h1 data-lvt-eid="bb26262f2c">友链</h1>
+      <p data-lvt-eid="88f2bc584b">推荐的朋友与资源 <span class="badge" data-lvt-eid="b342ba1f01">占位内容</span></p>
+    </div>
+    <div class="lgrid" data-lvt-eid="05028a3beb">
+      <a href="https://example.com/alex" target="_blank" rel="noopener" class="lcard" data-lvt-eid="c6a1808006">
+        <div class="lname" data-lvt-eid="f788228ac3">Alex 的设计笔记<span class="badge" data-lvt-eid="a96d763b42">占位友链</span></div>
+        <div class="lurl" data-lvt-eid="8b977d0a52">example.com/alex</div>
+        <span class="larrow" data-lvt-eid="0485263886">访问 →</span>
+      </a>
+      <a href="https://example.com/weekly" target="_blank" rel="noopener" class="lcard" data-lvt-eid="fbfb22340c">
+        <div class="lname" data-lvt-eid="47db995795">前端技术周刊<span class="badge" data-lvt-eid="c27e615536">占位友链</span></div>
+        <div class="lurl" data-lvt-eid="bfe6acd4d1">example.com/weekly</div>
+        <span class="larrow" data-lvt-eid="532ce45a91">访问 →</span>
+      </a>
+      <a href="https://example.com/coffee" target="_blank" rel="noopener" class="lcard" data-lvt-eid="2ea02c3472">
+        <div class="lname" data-lvt-eid="82ecc0a567">代码与咖啡<span class="badge" data-lvt-eid="1375a6cd6d">占位友链</span></div>
+        <div class="lurl" data-lvt-eid="12dcd4333f">example.com/coffee</div>
+        <span class="larrow" data-lvt-eid="cf2bb8007e">访问 →</span>
+      </a>
+      <a href="https://example.com/community" target="_blank" rel="noopener" class="lcard" data-lvt-eid="694c93cf3d">
+        <div class="lname" data-lvt-eid="82088ccc7f">创意开发者社区<span class="badge" data-lvt-eid="5b567c7c39">占位友链</span></div>
+        <div class="lurl" data-lvt-eid="3a9344e2e9">example.com/community</div>
+        <span class="larrow" data-lvt-eid="a863667cf7">访问 →</span>
+      </a>
+    </div>
+  </div>
+  <footer data-lvt-eid="229e27e5fa"><p data-lvt-eid="3e31dd9165">© 2026 JasonSubmara. 本站为个人作品集模板，部分内容为占位草稿。</p></footer>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var pages=document.querySelectorAll('.page');
+  var links=document.querySelectorAll('[data-p]');
+
+  function show(id){
+    pages.forEach(function(p){p.classList.remove('active')});
+    links.forEach(function(a){a.classList.remove('active')});
+    var t=document.getElementById(id);
+    if(t){t.classList.add('active');window.scrollTo(0,0)}
+    links.forEach(function(a){if(a.dataset.p===id)a.classList.add('active')});
+    var nl=document.getElementById('nl');
+    var nt=document.getElementById('nt');
+    if(nl)nl.classList.remove('open');
+    if(nt)nt.setAttribute('aria-expanded','false');
+  }
+
+  links.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      show(a.dataset.p);
+    });
+  });
+
+  var nt=document.getElementById('nt');
+  var nl=document.getElementById('nl');
+  if(nt&&nl){
+    nt.addEventListener('click',function(){
+      var o=nl.classList.toggle('open');
+      nt.setAttribute('aria-expanded',o?'true':'false');
+    });
+  }
+
+  document.querySelectorAll('.btitle').forEach(function(el){
+    el.addEventListener('click',function(){show('blog')});
+  });
+
+  // Deferred image loading — set src after DOM ready to avoid blocking networkidle
+  document.querySelectorAll('img[data-src]').forEach(function(img){
+    img.src=img.dataset.src;
+  });
+})();
+</script>
+
+
+</body></html>

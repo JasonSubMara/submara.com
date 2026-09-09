@@ -1,17 +1,12 @@
 ---
 interface Props {
 	date: Date;
+	format?: 'full' | 'md';
 }
 
-const { date } = Astro.props;
+const { date, format = 'full' } = Astro.props;
+const [year, month, day] = date.toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' }).split('-');
+const formatted = format === 'md' ? `${month} / ${day}` : `${year}-${month}-${day}`;
 ---
 
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString('en-US', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
-</time>
+<time class="bdate" datetime={date.toISOString()}>{formatted}</time>

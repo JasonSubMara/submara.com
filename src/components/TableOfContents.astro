@@ -1,0 +1,127 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+	toc.length > 0 && (
+		<aside class="toc" data-toc aria-label="文章目录">
+			<p class="toc-label">目录</p>
+			<nav>
+				{toc.map((heading) => (
+					<a href={`#${heading.slug}`} class:list={['toc-link', `depth-${heading.depth}`]}>
+						{heading.text}
+					</a>
+				))}
+			</nav>
+		</aside>
+	)
+}
+
+<style>
+	.toc {
+		position: sticky;
+		top: calc(var(--nav-h) + 1.5rem);
+		max-height: calc(100vh - var(--nav-h) - 3rem);
+		overflow-y: auto;
+		padding-bottom: 2rem;
+		min-width: 0;
+	}
+
+	.toc-label {
+		font-family: var(--font);
+		font-size: 0.72rem;
+		font-weight: 500;
+		color: var(--muted);
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		margin-bottom: 0.75rem;
+		padding-bottom: 0.4rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.toc-link {
+		display: block;
+		font-size: 0.82rem;
+		line-height: 1.55;
+		color: var(--muted);
+		padding: 0.32rem 0 0.32rem 0.75rem;
+		border-left: 1.5px solid var(--border);
+		letter-spacing: 0.02em;
+		transition:
+			color 0.15s,
+			border-color 0.15s;
+	}
+
+	.toc-link.depth-3 {
+		padding-left: 1.4rem;
+		font-size: 0.76rem;
+	}
+
+	.toc-link:hover,
+	.toc-link.active {
+		color: var(--fg);
+		border-left-color: var(--fg);
+	}
+
+	@media (max-width: 1023px) {
+		.toc {
+			position: static;
+			max-height: none;
+			padding: 0 0 1.5rem;
+			margin-bottom: 0.5rem;
+			border-bottom: 1px solid var(--border);
+		}
+
+		nav {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+</style>
+
+<script>
+	function initToc() {
+		const toc = document.querySelector('[data-toc]');
+		if (!toc) return;
+
+		const links = [...toc.querySelectorAll<HTMLAnchorElement>('.toc-link')];
+		const headings = links
+			.map((link) => {
+				const id = decodeURIComponent(link.getAttribute('href')?.replace('#', '') ?? '');
+				return document.getElementById(id);
+			})
+			.filter((el): el is HTMLElement => Boolean(el));
+
+		if (!headings.length) return;
+
+		const setActive = () => {
+			const navHeight =
+				parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
+			let current = headings[0];
+
+			for (const heading of headings) {
+				if (heading.getBoundingClientRect().top <= navHeight + 28) {
+					current = heading;
+				}
+			}
+
+			links.forEach((link) => {
+				const id = decodeURIComponent(link.getAttribute('href')?.replace('#', '') ?? '');
+				link.classList.toggle('active', id === current.id);
+			});
+		};
+
+		setActive();
+		window.addEventListener('scroll', setActive, { passive: true });
+		window.addEventListener('resize', setActive);
+	}
+
+	initToc();
+</script>

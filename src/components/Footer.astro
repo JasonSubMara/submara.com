@@ -1,17 +1,11 @@
 ---
-const year = 2024;
+const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-	<div class="footer__inner">
-		<p class="footer__copy">© {year} JasonSubmara. All rights reserved.</p>
-		<a href="#top" class="btn btn--sm back-to-top">BACK TO TOP</a>
-	</div>
+<footer>
+	<p>
+		© {year} JasonSubmara. 本站为个人博客/随笔/简历
+		{' '}
+		<a href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">浙ICP备2021034221号</a>
+	</p>
 </footer>
-
-<script>
-	document.querySelector('.back-to-top')?.addEventListener('click', (event) => {
-		event.preventDefault();
-		window.scrollTo({ top: 0, behavior: 'smooth' });
-	});
-</script>

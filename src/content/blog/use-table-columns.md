@@ -19,7 +19,7 @@ Vue3.x + Ant Design Vue3.x + Vite3.x
 
 如下图，当表格内容的列非常多时，正常情况下，我们通常采取的方式是左右两侧的列，即左侧Key列和右侧操作列固定，中间列内容区域滚动。而当数据列内容非常多并且每列数据都具备其真实意义时，我们该考虑采取更好的方式，对于不同的系统使用人员，通常每个人的关注点都是不一样的，因此，可以做成每个人主动去改变表格列项展示为其关注的数据列。
 
-![tableColumnsDemo](https://submara-gallery.oss-cn-hangzhou.aliyuncs.com/pics/tableColumnsDemo.png)
+![tableColumnsDemo](../../assets/tableColumnsDemo.png)
 
 结合上述场景，以及优化考虑，便得到如下的个人解决方案，`useTableColumns`的封装
 

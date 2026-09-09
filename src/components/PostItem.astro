@@ -1,0 +1,31 @@
+---
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	href: string;
+	title: string;
+	description?: string;
+	pubDate: Date;
+	heading?: 'h2' | 'h3';
+	dateFormat?: 'full' | 'md';
+}
+
+const {
+	href,
+	title,
+	description,
+	pubDate,
+	heading: Heading = 'h3',
+	dateFormat = 'full',
+} = Astro.props;
+---
+
+<article class="bitem">
+	<div>
+		<Heading class="btitle">
+			<a href={href}>{title}</a>
+		</Heading>
+		{description && <p class="bexcerpt">{description}</p>}
+	</div>
+	<FormattedDate date={pubDate} format={dateFormat} />
+</article>

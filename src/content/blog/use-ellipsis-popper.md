@@ -15,7 +15,7 @@ Vue3.x + Ant Design Vue3.x + Vite4.x
 ## 业务场景分析
 > 图文内容仅供参考，仅提供文章内所需思考对应的图例
 
-![现有tooltip场景](https://submara-gallery.oss-cn-hangzhou.aliyuncs.com/pics/popper-01.gif)
+![现有tooltip场景](../../assets/popper-01.gif)
 
 在以上图片中，是管理后台系统中常见的表格内容，因使用的是 Ant Design Vue 框架，根据官方的文档中所示：
 `Column` 的API `ellipsis` 超出宽度自动省略，不支持和排序筛选一起使用，，且表格布局将变成 `tableLayout="fixed"`。
@@ -42,12 +42,12 @@ Vue3.x + Ant Design Vue3.x + Vite4.x
 ## Element Plus 如何做的？
 作为前端流行的UI框架之一，ElementUI Plus的表格内容，对于上述场景是怎么做的，我们可以从其文档中找到对应的内容～
 
-![Element-Plus Table属性](https://submara-gallery.oss-cn-hangzhou.aliyuncs.com/pics/popper-02.png)
+![Element-Plus Table属性](../../assets/popper-02.png)
 
 在上图中，发现 Element Plus 确实对于表格场景，解决了字段根据是否超出再显示 tooltip 的问题。后根据上述配置进行 demo 验证也发现确实可用。
 根据官方文档和仓库中的部分源码，发现一个第三方 js 库
 
-![Element-Plus 仓库中关于 @popper/core 的部分截图](https://submara-gallery.oss-cn-hangzhou.aliyuncs.com/pics/popper-03.png)
+![Element-Plus 仓库中关于 @popper/core 的部分截图](../../assets/popper-03.png)
 
 ## Popper.js
 TOOLTIP & POPOVER POSITIONING ENGINE
@@ -98,7 +98,7 @@ const getPadding = el => {
 ```
 为什么需要获取父元素 Padding ？这里则是关于 BFC 的一些问题，
 
-![BFC](https://submara-gallery.oss-cn-hangzhou.aliyuncs.com/pics/popper-04.png)
+![BFC](../../assets/popper-04.png)
 
 判断子元素什么时候需要隐藏并展示 tooltip，根据上图，当 `Child container`的宽度 + 黄色区域的 padding > `Parent container`的宽度后，生成 tooltip.
 
@@ -174,7 +174,7 @@ const renderContent = (target, parent) => {
 
 最后，贴一下使用 `EllipsisPopper`组件和`useEllipsisPopper.js`后，文章初始的表格变化吧～
 
-![popper-05](https://submara-gallery.oss-cn-hangzhou.aliyuncs.com/pics/popper-05.gif)
+![popper-05](../../assets/popper-05.gif)
 
 > 因实际项目需要兼容生态应用（钉钉、飞书）等，需要根据对应开发平台展示部分企业架构相关的字段，文章所示的`EllipsisPopper`组件仅便于理解，和实际业务组件脱敏处理提取的内容，如果不需要兼容生态应用，则可以直接给父元素（即定款展示区域）自定义属性`data-title`,并加上 `@mouseenter="handleCellMouseEnter"`
 

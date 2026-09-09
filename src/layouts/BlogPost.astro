@@ -2,7 +2,8 @@
 import type { MarkdownHeading } from 'astro';
 import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
-import { formatPostDate } from '../data/site';
+import PostItem from '../components/PostItem.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import SiteLayout from './SiteLayout.astro';
 
 interface Props {
@@ -15,291 +16,75 @@ interface Props {
 	headings?: MarkdownHeading[];
 }
 
-const { title, description, pubDate, category = 'WEB DEVELOPMENT', headings = [] } = Astro.props;
-const toc = headings.filter((heading) => heading.depth === 2);
+const { title, description, pubDate, category, headings = [] } = Astro.props;
 const related = (await getCollection('blog'))
 	.filter((post) => post.data.title !== title)
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 3);
 ---
 
-<SiteLayout title={title} description={description}>
+<SiteLayout title={`${title} — JasonSubmara`} description={description}>
 	<main>
-		<div class="post-header">
-			<div class="container">
-				<div class="post-header__meta">
-					<span class="post-header__date"><FormattedDate date={pubDate} /></span>
-					<span class="post-header__cat">{category}</span>
-				</div>
-				<h1 class="post-header__title">{title}</h1>
+		<div class="wrap">
+			<div class="ph">
+				<p>
+					<FormattedDate date={pubDate} />
+					{category && <span class="badge">{category}</span>}
+				</p>
+				<h1>{title}</h1>
+				<p>{description}</p>
 			</div>
-		</div>
-
-		<div class="container">
-			<div class="article-layout">
-				<article class="article-body prose">
+			<div class="post-layout">
+				<article class="prose">
 					<slot />
 				</article>
-				<aside class="article-sidebar">
-					{
-						toc.length > 0 && (
-							<div class="sidebar-block">
-								<p class="sidebar-block__title">IN THIS POST</p>
-								<nav class="toc-list">
-									{toc.map((heading) => (
-										<a href={`#${heading.slug}`}>{heading.text}</a>
-									))}
-								</nav>
-							</div>
-						)
-					}
-					<div class="sidebar-block">
-						<p class="sidebar-block__title">STAY IN THE LOOP</p>
-						<form class="newsletter-form" action="#" method="post">
-							<p>Get new posts delivered to your inbox. No spam, ever.</p>
-							<input type="email" class="newsletter-input" placeholder="your@email.com" />
-							<button class="btn btn--accent" type="button" style="width:100%; justify-content:center;">
-								SUBSCRIBE
-							</button>
-						</form>
-					</div>
-					<div class="sidebar-block">
-						<p class="sidebar-block__title">SHARE THIS POST</p>
-						<div class="share-buttons">
-							<button class="share-btn" type="button" data-share="x">𝕏 / Twitter</button>
-							<button class="share-btn" type="button" data-share="linkedin">LinkedIn</button>
-							<button class="share-btn" type="button" data-share="copy">Copy Link</button>
-						</div>
-					</div>
-				</aside>
+				<TableOfContents headings={headings} />
 			</div>
-		</div>
-
-		{
-			related.length > 0 && (
-				<section class="related-section">
-					<div class="container">
-						<div class="section-header">
-							<h2 class="section-title">RELATED POSTS</h2>
+			{
+				related.length > 0 && (
+					<section class="hs" style="padding-top: 0; border-top: none; padding-bottom: 4rem;">
+						<div class="hs-head">
+							<h2 class="stitle">相关文章</h2>
+							<a href="/blog">查看全部 →</a>
 						</div>
-						<div class="related-grid">
+						<div class="blist">
 							{related.map((post) => (
-								<a href={`/blog/${post.id}/`} class="card" style="text-decoration:none; display:block;">
-									<p class="card__label">{formatPostDate(post.data.pubDate)}</p>
-									<h3 class="card__title">{post.data.title}</h3>
-									<p class="card__excerpt">{post.data.description}</p>
-								</a>
+								<PostItem
+									href={`/blog/${post.id}/`}
+									title={post.data.title}
+									description={post.data.description}
+									pubDate={post.data.pubDate}
+								/>
 							))}
 						</div>
-					</div>
-				</section>
-			)
-		}
+					</section>
+				)
+			}
+		</div>
 	</main>
 </SiteLayout>
 
 <style>
-	.post-header {
-		padding: 64px 0 48px;
-		border-bottom: 1px solid var(--border-strong);
-	}
-
-	.post-header__meta {
-		display: flex;
-		align-items: center;
-		gap: 16px;
-		margin-bottom: 24px;
-	}
-
-	.post-header__date {
-		font-size: 12px;
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--text-secondary);
-	}
-
-	.post-header__cat {
-		font-size: 12px;
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--accent);
-		border: 1px solid var(--accent);
-		padding: 3px 10px;
-	}
-
-	.post-header__title {
-		font-size: clamp(36px, 5vw, 72px);
-		font-weight: 900;
-		line-height: 1.1;
-		letter-spacing: -0.02em;
-		max-width: 900px;
-	}
-
-	.article-layout {
+	.post-layout {
 		display: grid;
-		grid-template-columns: 1fr 320px;
-		gap: 64px;
-		padding: 64px 0 96px;
+		grid-template-columns: minmax(0, 1fr) 240px;
+		gap: 3rem;
 		align-items: start;
 	}
 
-	.article-sidebar {
-		position: sticky;
-		top: calc(var(--nav-height) + 32px);
-		display: flex;
-		flex-direction: column;
-		gap: 32px;
+	.post-layout :global(.prose) {
+		max-width: none;
+		min-width: 0;
 	}
 
-	.sidebar-block {
-		border: 1px solid var(--border);
-		padding: 24px;
-	}
-
-	.sidebar-block__title {
-		font-size: 12px;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--text-secondary);
-		margin-bottom: 16px;
-		padding-bottom: 12px;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.toc-list {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.toc-list a {
-		font-size: 14px;
-		color: var(--text-secondary);
-		padding: 10px 0;
-		border-bottom: 1px solid var(--border);
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		transition: color 0.15s ease;
-	}
-
-	.toc-list a:last-child {
-		border-bottom: none;
-	}
-
-	.toc-list a::before {
-		content: '→';
-		color: var(--text-tertiary);
-		font-size: 12px;
-	}
-
-	.toc-list a:hover {
-		color: var(--accent);
-	}
-
-	.newsletter-form {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-	}
-
-	.newsletter-form p {
-		font-size: 14px;
-		color: var(--text-secondary);
-		line-height: 1.5;
-	}
-
-	.newsletter-input {
-		background: var(--bg-primary);
-		border: 1px solid var(--border-strong);
-		padding: 12px 16px;
-		font-size: 14px;
-		color: var(--text-primary);
-		outline: none;
-		border-radius: 0;
-		width: 100%;
-	}
-
-	.newsletter-input:focus {
-		border-color: var(--accent);
-	}
-
-	.share-buttons {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
-	.share-btn {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		padding: 10px 16px;
-		border: 1px solid var(--border);
-		font-size: 13px;
-		font-weight: 500;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: var(--text-secondary);
-		cursor: pointer;
-		background: transparent;
-		font-family: var(--font-sans);
-		border-radius: 0;
-	}
-
-	.share-btn:hover {
-		border-color: var(--accent);
-		color: var(--accent);
-	}
-
-	.related-section {
-		padding: 64px 0 96px;
-		border-top: 1px solid var(--border-strong);
-	}
-
-	.related-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 24px;
-	}
-
-	@media (max-width: 1024px) {
-		.article-layout {
+	@media (max-width: 1023px) {
+		.post-layout {
 			grid-template-columns: 1fr;
-			gap: 48px;
+			gap: 0;
 		}
 
-		.article-sidebar {
-			position: static;
-		}
-
-		.related-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-
-	@media (max-width: 768px) {
-		.related-grid {
-			grid-template-columns: 1fr;
+		.post-layout :global(.toc) {
+			order: -1;
 		}
 	}
 </style>
-
-<script>
-	const url = location.href;
-	document.querySelectorAll<HTMLButtonElement>('.share-btn').forEach((button) => {
-		button.addEventListener('click', async () => {
-			const type = button.dataset.share;
-			if (type === 'x') {
-				window.open(`https://x.com/intent/tweet?url=${encodeURIComponent(url)}`, '_blank');
-			} else if (type === 'linkedin') {
-				window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
-			} else if (type === 'copy') {
-				await navigator.clipboard.writeText(url);
-				button.textContent = 'Copied';
-			}
-		});
-	});
-</script>
