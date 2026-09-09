@@ -304,10 +304,10 @@ export function useEllipsisPopper(options = {}) {
 ```
 
 ## Reference Links
--[Popper.js](https://popper.js.org/docs/v2/)
--[Ant Design Vue Table Properties](https://www.antdv.com/components/table-cn)
--[Element-Plus Table Properties](https://element-plus.org/zh-CN/component/table.html#table-%E5%B1%9E%E6%80%A7)
--[Element Plus Tooltip Props](https://element-plus.org/en-US/component/tooltip.html#props)
--[CSSOM View Module related collation](https://www.zhangxinxu.com/wordpress/2011/09/cssom%e8%a7%86%e5%9b%be%e6%a8%a1%e5%bc%8fcssom-view-module%e7%9b%b8%e5%85%b3%e6%95%b4%e7%90%86%e4%b8%8e%e4%bb%8b%e7%bb%8d/)
--[Scope in DOM](https://juejin.cn/post/6844903769205915661#heading-0)
+- [Popper.js](https://popper.js.org/docs/v2/)
+- [Ant Design Vue Table Properties](https://www.antdv.com/components/table-cn)
+- [Element-Plus Table Properties](https://element-plus.org/zh-CN/component/table.html#table-%E5%B1%9E%E6%80%A7)
+- [Element Plus Tooltip Props](https://element-plus.org/en-US/component/tooltip.html#props)
+- [CSSOM View Module related collation](https://www.zhangxinxu.com/wordpress/2011/09/cssom%e8%a7%86%e5%9b%be%e6%a8%a1%e5%bc%8fcssom-view-module%e7%9b%b8%e5%85%b3%e6%95%b4%e7%90%86%e4%b8%8e%e4%bb%8b%e7%bb%8d/)
+- [Scope in DOM](https://juejin.cn/post/6844903769205915661#heading-0)
 

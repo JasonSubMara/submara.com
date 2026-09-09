@@ -104,7 +104,7 @@ useEffect(() => {
 ```
 
 ## References
--[Detecting Whether the User Has Switched Browser Tabs or Tasks: Page Visibility](https://cloud.tencent.com/developer/article/1499018)
--[MDN-visibilitychange](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event)
--[Xigua Player API Documentation](http://v2.h5player.bytedance.com/api/)
+- [Detecting Whether the User Has Switched Browser Tabs or Tasks: Page Visibility](https://cloud.tencent.com/developer/article/1499018)
+- [MDN-visibilitychange](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event)
+- [Xigua Player API Documentation](http://v2.h5player.bytedance.com/api/)
 

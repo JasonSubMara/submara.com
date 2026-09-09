@@ -203,7 +203,7 @@ function render() {
 
 ```
 ## Reference Links
--[AntDesignVue-Image](https://www.antdv.com/components/image-cn#API)(https://www.antdv.com/components/image-cn#API)
--[vue-render](https://cn.vuejs.org/guide/extras/render-function.html)(https://cn.vuejs.org/guide/extras/render-function.html)
--[Document.createDocumentFragment()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment)(https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment)
+- [AntDesignVue-Image](https://www.antdv.com/components/image-cn#API)(https://www.antdv.com/components/image-cn#API)
+- [vue-render](https://cn.vuejs.org/guide/extras/render-function.html)(https://cn.vuejs.org/guide/extras/render-function.html)
+- [Document.createDocumentFragment()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment)(https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment)
 
