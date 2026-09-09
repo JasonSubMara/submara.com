@@ -1,0 +1,81 @@
+---
+import { getLocalizedPosts, hasMissingEnglishPosts } from '../i18n/posts';
+import PostItem from '../components/PostItem.astro';
+import { getLocaleFromUrl, localizePath, pageTitle } from '../i18n/utils';
+import { useTranslations } from '../i18n/ui';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+const posts = await getLocalizedPosts(locale);
+const showLangNote = locale === 'en' && (await hasMissingEnglishPosts());
+
+function shanghaiYear(date: Date) {
+	return date.toLocaleString('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric' });
+}
+
+const groups = posts.reduce<{ year: string; posts: typeof posts }[]>((acc, post) => {
+	const year = shanghaiYear(post.data.pubDate);
+	const current = acc.at(-1);
+	if (!current || current.year !== year) {
+		acc.push({ year, posts: [post] });
+	} else {
+		current.posts.push(post);
+	}
+	return acc;
+}, []);
+---
+
+<SiteLayout title={pageTitle(locale, t.blog.title)} description={t.blog.pageDescription}>
+	<main>
+		<div class="wrap blog-archive">
+			<div class="ph">
+				<h1>{t.blog.title}</h1>
+				{showLangNote && t.blog.langNote && <p>{t.blog.langNote}</p>}
+			</div>
+			{
+				groups.map((group) => (
+					<section class="byear-group">
+						<h2 class="byear reveal">
+							<span>{t.blog.year}</span>
+							{group.year}
+						</h2>
+						<div class="blist">
+							{group.posts.map((post, index) => (
+								<div class="reveal" style={`--reveal-i: ${index}`}>
+									<PostItem
+										href={localizePath(locale, `/blog/${post.id}/`)}
+										title={post.data.title}
+										pubDate={post.data.pubDate}
+										dateFormat="md"
+									/>
+								</div>
+							))}
+						</div>
+					</section>
+				))
+			}
+		</div>
+	</main>
+</SiteLayout>
+
+<script>
+	const items = document.querySelectorAll('.blog-archive .reveal');
+
+	if (!('IntersectionObserver' in window)) {
+		items.forEach((item) => item.classList.add('is-in'));
+	} else {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					entry.target.classList.add('is-in');
+					observer.unobserve(entry.target);
+				}
+			},
+			{ threshold: 0.01, rootMargin: '0px 0px -32px 0px' },
+		);
+
+		items.forEach((item) => observer.observe(item));
+	}
+</script>

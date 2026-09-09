@@ -78,6 +78,39 @@ a:hover {
 	align-items: center;
 	justify-content: space-between;
 	padding: 0 clamp(1rem, 5vw, 3rem);
+	gap: 1rem;
+}
+
+.nav-end {
+	display: flex;
+	align-items: center;
+	gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.lang-switch {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.8rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	flex-shrink: 0;
+}
+
+.lang-switch a {
+	color: var(--muted);
+	border-bottom: 1.5px solid transparent;
+	padding-bottom: 2px;
+}
+
+.lang-switch a:hover,
+.lang-switch a.active {
+	color: var(--fg);
+	border-color: var(--fg);
+}
+
+.lang-switch span {
+	color: var(--border);
 }
 
 .nav-logo {
@@ -304,6 +337,8 @@ main {
 }
 
 .pcard {
+	display: block;
+	color: inherit;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	overflow: hidden;
@@ -323,6 +358,7 @@ main {
 	width: 100%;
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
+	background: var(--hover);
 }
 
 .cover img {
@@ -344,15 +380,8 @@ main {
 	font-family: var(--font);
 	font-size: 1.05rem;
 	font-weight: 400;
-	margin-bottom: 0.4rem;
+	margin-bottom: 0.7rem;
 	letter-spacing: 0.04em;
-}
-
-.cdesc {
-	font-size: 0.85rem;
-	color: var(--muted);
-	line-height: 1.6;
-	margin-bottom: 0.875rem;
 }
 
 .tags {
@@ -369,6 +398,128 @@ main {
 	border: 1px solid var(--border);
 	padding: 0.18em 0.55em;
 	letter-spacing: 0.02em;
+}
+
+.plist {
+	padding-bottom: 4rem;
+}
+
+.pcase {
+	padding-bottom: 3.25rem;
+	margin-bottom: 2.75rem;
+	border-bottom: 1px solid var(--border);
+	scroll-margin-top: calc(var(--nav-h) + 1.25rem);
+}
+
+.pcase:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+
+.pcase h2 {
+	font-family: var(--font);
+	font-size: 1.05rem;
+	font-weight: 400;
+	letter-spacing: 0.05em;
+	line-height: 1.4;
+	margin-bottom: 0.7rem;
+}
+
+.pmeta {
+	margin-top: 0.45rem;
+	margin-bottom: 1.75rem;
+	font-size: 0.9rem;
+	color: var(--muted);
+	letter-spacing: 0.04em;
+}
+
+.psummary {
+	font-size: 0.98rem;
+	line-height: 1.85;
+	color: var(--fg);
+	margin-bottom: 1.75rem;
+}
+
+.psection {
+	margin-bottom: 1.5rem;
+}
+
+.psection h3 {
+	font-family: var(--font);
+	font-size: 1.05rem;
+	font-weight: 400;
+	letter-spacing: 0.05em;
+	margin-bottom: 0.7rem;
+}
+
+.psection ol {
+	padding-left: 1.15rem;
+	color: var(--fg);
+	font-size: 0.95rem;
+	line-height: 1.8;
+}
+
+.psection li + li {
+	margin-top: 0.45rem;
+}
+
+.plinks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem 1.35rem;
+	margin: 0.5rem 0 1.25rem;
+}
+
+.plink {
+	display: inline-block;
+	font-size: 0.88rem;
+	color: var(--muted);
+	transition:
+		color 0.15s,
+		transform 0.15s;
+}
+
+.plink:hover {
+	color: var(--fg);
+	transform: translateX(3px);
+}
+
+.pcase .tags {
+	margin-top: 0.25rem;
+}
+
+.pdetail {
+	padding-bottom: 2rem;
+}
+
+.pdetail .ph .pmeta {
+	margin: 0;
+}
+
+.pcover {
+	margin-bottom: 2.25rem;
+	border: 1px solid var(--border);
+	overflow: hidden;
+	background: var(--hover);
+}
+
+.pcover img {
+	width: 100%;
+	display: block;
+}
+
+.pback {
+	padding: 0.5rem 0 4rem;
+}
+
+.pback a {
+	font-size: 0.88rem;
+	color: var(--muted);
+}
+
+.pback a:hover {
+	color: var(--fg);
 }
 
 .blist {
@@ -419,6 +570,21 @@ main {
 	white-space: nowrap;
 	padding-top: 0.15rem;
 	letter-spacing: 0.04em;
+}
+
+.latest-posts .bitem {
+	align-items: center;
+}
+
+.latest-posts .btitle {
+	margin-bottom: 0;
+}
+
+.latest-posts .bdate {
+	font-size: 1.1rem;
+	letter-spacing: 0.06em;
+	padding-top: 0;
+	color: var(--fg);
 }
 
 .blog-archive {
@@ -839,6 +1005,11 @@ footer a:hover {
 
 	.nav-toggle {
 		display: flex;
+		order: 2;
+	}
+
+	.lang-switch {
+		order: 1;
 	}
 
 	.grid3 {

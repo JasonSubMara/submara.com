@@ -1,18 +1,5 @@
 ---
-import { SITE_TITLE } from '../consts';
-import SiteLayout from '../layouts/SiteLayout.astro';
+import NotFoundPage from '../views/NotFoundPage.astro';
 ---
 
-<SiteLayout title={`页面未找到 — ${SITE_TITLE}`} description="页面未找到">
-	<main>
-		<div class="wrap">
-			<div class="ph">
-				<h1>404</h1>
-				<p>这个页面不存在，或已经搬家了。</p>
-			</div>
-			<p style="padding-bottom: 4rem;">
-				<a href="/" class="btn-p">返回主页</a>
-			</p>
-		</div>
-	</main>
-</SiteLayout>
+<NotFoundPage />

@@ -1,10 +1,7 @@
-export const navLinks = [
-	{ href: '/', label: '主页' },
-	{ href: '/blog', label: '博客' },
-	{ href: '/projects', label: '项目' },
-	{ href: '/about', label: '关于' },
-	{ href: '/links', label: '友链' },
-];
+import { contentEn, contentZh } from '../i18n/content';
+import type { Locale } from '../i18n/config';
+import lzdxeduCover from '../assets/lzdxedu.png';
+import vppCover from '../assets/vpp.png';
 
 export const techStack = [
 	'React',
@@ -23,79 +20,55 @@ export const contact = {
 	wechat: 'jasonsubmara',
 };
 
-export const projects = [
+export type Project = {
+	slug: string;
+	title: string;
+	role: string;
+	period: string;
+	summary: string;
+	links?: { label: string; url: string }[];
+	image?: string;
+	tags: string[];
+	sections: { title: string; items: string[] }[];
+};
+
+export const projects: Project[] = [
 	{
-		title: '数据洞察平台',
-		description: '占位项目：一个企业级数据可视化仪表盘，支持实时数据监控与自定义报表。',
-		tags: ['React', 'D3.js', 'TypeScript'],
-		image: '/projects/insight.webp',
-		placeholder: true,
+		slug: 'vpp-trading-platform',
+		...contentZh.projects['vpp-trading-platform'],
+		image: vppCover.src,
+		tags: ['Vue 3', 'TypeScript', 'Pinia', 'Ant Design Vue', 'ECharts'],
 	},
 	{
-		title: '内容创作工具',
-		description: '占位项目：面向创作者的内容管理与发布平台，注重编辑体验与协作流程。',
-		tags: ['Next.js', 'Prisma', 'Tailwind CSS'],
-		image: '/projects/creator.webp',
-		placeholder: true,
-	},
-	{
-		title: '效率工具套件',
-		description: '占位项目：一套提升团队效率的轻量级工具应用，聚焦交互细节与可访问性。',
-		tags: ['Vue 3', 'Vite', 'Pinia'],
-		image: '/projects/toolkit.webp',
-		placeholder: true,
+		slug: 'lzdxedu-classroom',
+		...contentZh.projects['lzdxedu-classroom'],
+		image: lzdxeduCover.src,
+		tags: ['React', 'Tailwind CSS', 'Ant Design', 'Uni-App', 'xgplayer'],
 	},
 ];
 
 export const featuredProjects = projects.slice(0, 3);
 
+export function getProject(slug: string) {
+	return projects.find((project) => project.slug === slug);
+}
+
 export const friends = [
-	{
-		name: '张洪Heo',
-		url: 'https://blog.zhheo.com/',
-		description: '分享设计与科技生活',
-	},
-	{
-		name: 'Kai',
-		url: 'https://kaiyi.cool/',
-		description: 'A host of a tech podcast Web Worker',
-	},
-	{
-		name: 'Riri',
-		url: 'https://daydreamer-riri.me/',
-		description: 'Stay gold, pony boy.',
-	},
-	{
-		name: 'liruifengv',
-		url: 'https://liruifengv.com/',
-		description: 'Web 开发者，Astro 项目成员，开源爱好者',
-	},
-	{
-		name: '戴兜@DaiDR',
-		url: 'https://im.daidr.me',
-		description: 'Coding the world.',
-	},
-	{
-		name: '冰冻大西瓜',
-		url: 'https://bddxg.top/',
-		description: '清凉世界，激荡人生',
-	},
-	{
-		name: 'R·ex / Zeng',
-		url: 'https://blog.rexskz.info/',
-		description: '音游狗、安全狗、攻城狮、业余设计师、段子手、苦学日语的少年',
-	},
-	{
-		name: '若川视野',
-		url: 'https://ruochuan12.github.io/',
-		description: '若川的博客',
-	},
-	{
-		name: '妙才的博客',
-		url: 'https://i5lin.top/#blog',
-		description: '独自开发者+莆田鞋贩子 VX: Pls-recovery',
-	},
+	{ name: '张洪Heo', url: 'https://blog.zhheo.com/' },
+	{ name: 'Kai', url: 'https://kaiyi.cool/' },
+	{ name: 'Riri', url: 'https://daydreamer-riri.me/' },
+	{ name: 'liruifengv', url: 'https://liruifengv.com/' },
+	{ name: '戴兜@DaiDR', url: 'https://im.daidr.me' },
+	{ name: '冰冻大西瓜', url: 'https://bddxg.top/' },
+	{ name: 'R·ex / Zeng', url: 'https://blog.rexskz.info/' },
+	{ name: '若川视野', url: 'https://ruochuan12.github.io/' },
+	{ name: '妙才的博客', url: 'https://i5lin.top/#blog' },
 ];
+
+export function friendDescription(friend: (typeof friends)[number], locale: Locale) {
+	const dict = locale === 'en' ? contentEn.friends : contentZh.friends;
+	return dict[friend.name as keyof typeof dict] ?? '';
+}
 
 export function friendHost(url: string) {
 	try {

@@ -1,31 +1,5 @@
 ---
-import ProjectCard from '../components/ProjectCard.astro';
-import { SITE_TITLE } from '../consts';
-import { projects } from '../data/site';
-import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectsPage from '../views/ProjectsPage.astro';
 ---
 
-<SiteLayout title={`项目 — ${SITE_TITLE}`} description="精选开发作品">
-	<main>
-		<div class="wrap">
-			<div class="ph">
-				<h1>项目</h1>
-				<p>精选开发作品 <span class="badge">占位内容</span></p>
-			</div>
-			<div class="grid3" style="padding-bottom: 4rem;">
-				{
-					projects.map((project) => (
-						<ProjectCard
-							title={project.title}
-							description={project.description}
-							tags={project.tags}
-							image={project.image}
-							placeholder={project.placeholder}
-							heading="h2"
-						/>
-					))
-				}
-			</div>
-		</div>
-	</main>
-</SiteLayout>
+<ProjectsPage />

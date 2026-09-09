@@ -1,0 +1,76 @@
+---
+import { SITE_TITLE } from '../consts';
+import { getProject } from '../data/site';
+import { getLocaleFromUrl, localizePath, localizeProject, pageTitle } from '../i18n/utils';
+import { useTranslations } from '../i18n/ui';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+const source = getProject(slug);
+
+if (!source) {
+	throw new Error(`Unknown project: ${slug}`);
+}
+
+const project = localizeProject(source, locale);
+---
+
+<SiteLayout title={`${project.title} — ${SITE_TITLE}`} description={project.summary}>
+	<main>
+		<div class="wrap pdetail">
+			<div class="ph">
+				<p class="pmeta">{[project.role, project.period].filter(Boolean).join(' · ')}</p>
+				<h1>{project.title}</h1>
+			</div>
+			{
+				project.image && (
+					<div class="pcover">
+						<img src={project.image} alt={project.title} />
+					</div>
+				)
+			}
+			<article class="pcase">
+				<div class="slabel">{t.projects.overview}</div>
+				<p class="psummary">{project.summary}</p>
+				<div class="slabel">{t.projects.highlights}</div>
+				{
+					project.sections.map((section) => (
+						<section class="psection">
+							<h2>{section.title}</h2>
+							<ol>
+								{section.items.map((item) => (
+									<li>{item}</li>
+								))}
+							</ol>
+						</section>
+					))
+				}
+				{
+					project.links && project.links.length > 0 && (
+						<div class="plinks">
+							{project.links.map((link) => (
+								<a class="plink" href={link.url} target="_blank" rel="noopener noreferrer">
+									{link.label} →
+								</a>
+							))}
+						</div>
+					)
+				}
+				<div class="tags">
+					{project.tags.map((tag) => (
+						<span class="tag">{tag}</span>
+					))}
+				</div>
+			</article>
+			<p class="pback">
+				<a href={localizePath(locale, '/projects')}>{t.projects.back}</a>
+			</p>
+		</div>
+	</main>
+</SiteLayout>

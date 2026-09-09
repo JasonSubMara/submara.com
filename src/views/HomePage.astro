@@ -1,0 +1,72 @@
+---
+import { getLocalizedPosts } from '../i18n/posts';
+import PostItem from '../components/PostItem.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { featuredProjects } from '../data/site';
+import { getLocaleFromUrl, homeTitle, localizePath, localizeProject } from '../i18n/utils';
+import { useTranslations } from '../i18n/ui';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+const posts = await getLocalizedPosts(locale);
+const latestPosts = posts.slice(0, 2);
+---
+
+<SiteLayout title={homeTitle(locale)} description={t.description}>
+	<main>
+		<section class="hero">
+			<div class="hero-logo">
+				<img src="/logo.webp" alt={t.home.logoAlt} width="140" height="140" />
+			</div>
+			<h1>{t.tagline}</h1>
+			<p class="hero-sub">{t.description}</p>
+			<div class="cta">
+				<a href={localizePath(locale, '/projects')} class="btn-p">{t.home.viewProjects}</a>
+				<a href={localizePath(locale, '/blog')} class="btn-s">{t.home.readBlog}</a>
+			</div>
+		</section>
+
+		<div class="wrap">
+			<div class="hs latest-posts">
+				<div class="hs-head">
+					<h2 class="stitle">{t.home.latestPosts}</h2>
+					<a href={localizePath(locale, '/blog')}>{t.home.viewAll}</a>
+				</div>
+				<div class="blist">
+					{
+						latestPosts.map((post) => (
+							<PostItem
+								href={localizePath(locale, `/blog/${post.id}/`)}
+								title={post.data.title}
+								pubDate={post.data.pubDate}
+							/>
+						))
+					}
+				</div>
+			</div>
+
+			<div class="hs">
+				<div class="hs-head">
+					<h2 class="stitle">{t.home.selectedProjects}</h2>
+					<a href={localizePath(locale, '/projects')}>{t.home.viewAll}</a>
+				</div>
+				<div class="grid3">
+					{
+						featuredProjects.map((project) => {
+							const localized = localizeProject(project, locale);
+							return (
+								<ProjectCard
+									title={localized.title}
+									tags={localized.tags}
+									image={localized.image}
+									href={localizePath(locale, `/projects/${project.slug}/`)}
+								/>
+							);
+						})
+					}
+				</div>
+			</div>
+		</div>
+	</main>
+</SiteLayout>

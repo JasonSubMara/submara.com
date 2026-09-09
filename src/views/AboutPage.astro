@@ -1,0 +1,50 @@
+---
+import { SITE_TITLE } from '../consts';
+import { contact, techStack } from '../data/site';
+import { getLocaleFromUrl, pageTitle } from '../i18n/utils';
+import { useTranslations } from '../i18n/ui';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+---
+
+<SiteLayout title={pageTitle(locale, t.about.title)} description={`${SITE_TITLE} — ${t.description}`}>
+	<main>
+		<div class="wrap">
+			<div class="ph">
+				<h1>{t.about.title}</h1>
+				<p>{SITE_TITLE} — {t.description}</p>
+			</div>
+			<div class="about-grid">
+				<div>
+					<div class="slabel">{t.about.bioLabel}</div>
+					<div class="bio">
+						{t.about.bio.map((paragraph) => <p>{paragraph}</p>)}
+					</div>
+				</div>
+				<div>
+					<div class="slabel">{t.about.stackLabel}</div>
+					<div class="tech-tags">
+						{techStack.map((item) => <span class="ttag">{item}</span>)}
+					</div>
+					<div class="slabel">{t.about.contactLabel}</div>
+					<ul class="clist">
+						<li>
+							<span class="clabel">{t.about.email}</span>
+							<a href={`mailto:${contact.email}`}>{contact.email}</a>
+						</li>
+						<li>
+							<span class="clabel">X</span>
+							<a href={contact.x.href} target="_blank" rel="noopener noreferrer">{contact.x.label}</a>
+						</li>
+						<li>
+							<span class="clabel">{t.about.wechat}</span>
+							<span>{contact.wechat}</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</main>
+</SiteLayout>

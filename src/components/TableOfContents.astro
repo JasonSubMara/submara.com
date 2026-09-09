@@ -3,16 +3,18 @@ import type { MarkdownHeading } from 'astro';
 
 interface Props {
 	headings: MarkdownHeading[];
+	label?: string;
+	ariaLabel?: string;
 }
 
-const { headings } = Astro.props;
+const { headings, label = '目录', ariaLabel = '文章目录' } = Astro.props;
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
 {
 	toc.length > 0 && (
-		<aside class="toc" data-toc aria-label="文章目录">
-			<p class="toc-label">目录</p>
+		<aside class="toc" data-toc aria-label={ariaLabel}>
+			<p class="toc-label">{label}</p>
 			<nav>
 				{toc.map((heading) => (
 					<a href={`#${heading.slug}`} class:list={['toc-link', `depth-${heading.depth}`]}>

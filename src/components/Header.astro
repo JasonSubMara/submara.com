@@ -1,32 +1,52 @@
 ---
-import { navLinks } from '../data/site';
+import { getLocaleFromUrl, navItems, switchLocalePath } from '../i18n/utils';
+import { useTranslations } from '../i18n/ui';
 
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+const links = navItems(locale);
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const zhHref = switchLocalePath(Astro.url.pathname, 'zh');
+const enHref = switchLocalePath(Astro.url.pathname, 'en');
 
 function isActive(href: string) {
-	if (href === '/') return pathname === '/';
-	return pathname === href || pathname.startsWith(`${href}/`);
+	const target = href.replace(/\/$/, '') || '/';
+	if (target === '/' || target === '/en') {
+		return pathname === '/' || pathname === '/en';
+	}
+	return pathname === target || pathname.startsWith(`${target}/`);
 }
 ---
 
 <nav class="nav">
-	<a href="/" class="nav-logo" aria-label="JasonSubmara 主页">
+	<a href={links[0].href} class="nav-logo" aria-label={t.navAria.home}>
 		<img src="/logo.webp" alt="JasonSubmara Logo" width="40" height="40" />
 	</a>
-	<button class="nav-toggle" id="nt" type="button" aria-label="菜单" aria-expanded="false">
-		<span></span><span></span><span></span>
-	</button>
-	<ul class="nav-links" id="nl">
-		{
-			navLinks.map((link) => (
-				<li>
-					<a href={link.href} class:list={{ active: isActive(link.href) }}>
-						{link.label}
-					</a>
-				</li>
-			))
-		}
-	</ul>
+	<div class="nav-end">
+		<ul class="nav-links" id="nl">
+			{
+				links.map((link) => (
+					<li>
+						<a href={link.href} class:list={{ active: isActive(link.href) }}>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<div class="lang-switch" aria-label="Language">
+			<a href={zhHref} class:list={{ active: locale === 'zh' }} hreflang="zh-CN" lang="zh-CN">
+				{t.lang.zh}
+			</a>
+			<span aria-hidden="true">/</span>
+			<a href={enHref} class:list={{ active: locale === 'en' }} hreflang="en" lang="en">
+				{t.lang.en}
+			</a>
+		</div>
+		<button class="nav-toggle" id="nt" type="button" aria-label={t.navAria.menu} aria-expanded="false">
+			<span></span><span></span><span></span>
+		</button>
+	</div>
 </nav>
 
 <script>

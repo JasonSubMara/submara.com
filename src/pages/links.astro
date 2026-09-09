@@ -1,28 +1,5 @@
 ---
-import { SITE_TITLE } from '../consts';
-import { friendHost, friends } from '../data/site';
-import SiteLayout from '../layouts/SiteLayout.astro';
+import LinksPage from '../views/LinksPage.astro';
 ---
 
-<SiteLayout title={`友链 — ${SITE_TITLE}`} description="推荐的朋友与资源">
-	<main>
-		<div class="wrap">
-			<div class="ph">
-				<h1>友链</h1>
-				<p>推荐的朋友与资源</p>
-			</div>
-			<div class="lgrid">
-				{
-					friends.map((friend) => (
-						<a href={friend.url} target="_blank" rel="noopener noreferrer" class="lcard">
-							<div class="lname">{friend.name}</div>
-							<p class="ldesc">{friend.description}</p>
-							<div class="lurl">{friendHost(friend.url)}</div>
-							<span class="larrow">访问 →</span>
-						</a>
-					))
-				}
-			</div>
-		</div>
-	</main>
-</SiteLayout>
+<LinksPage />
