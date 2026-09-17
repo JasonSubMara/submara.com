@@ -7,8 +7,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "astro dev --force",
+		"build": "npm run i18n && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "i18n": "node scripts/i18n.mjs",

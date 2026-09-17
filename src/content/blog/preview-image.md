@@ -3,6 +3,7 @@ title: "公共Plugin封装之图片预览"
 description: "公共Plugin封装之图片预览"
 pubDate: 2023-03-15
 category: "VUE"
+section: "tech"
 ---
 ## 写在前面
 对于项目内需要经常复用的组件，并基于实际项目环境，封装一些公共的Plugin，

@@ -3,6 +3,7 @@ title: "公共Hooks封装之文件下载useDownloadBlob"
 description: "公共Hooks封装之文件下载useDownloadBlob"
 pubDate: 2023-06-21
 category: "HOOKS"
+section: "tech"
 ---
 ## 写在前面
 对于经常需要开发企业管理后台的前端开发来说，必不可少的需要使用表格对于数据进行操作，在对于现有项目进行代码优化时，封装一些公共的Hooks.

@@ -592,7 +592,55 @@ main {
 }
 
 .blog-archive .ph {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
 	margin-bottom: 1.75rem;
+}
+
+.blog-archive .ph-copy {
+	min-width: 0;
+}
+
+.blog-filters {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.8rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	flex-shrink: 0;
+	padding-bottom: 0.15rem;
+}
+
+.blog-filters button {
+	appearance: none;
+	background: none;
+	border: 0;
+	padding: 0 0 2px;
+	font: inherit;
+	color: var(--muted);
+	letter-spacing: inherit;
+	cursor: pointer;
+	border-bottom: 1.5px solid transparent;
+}
+
+.blog-filters button:hover,
+.blog-filters button.is-active {
+	color: var(--fg);
+	border-color: var(--fg);
+}
+
+.blog-filters span {
+	color: var(--border);
+}
+
+.blog-empty {
+	margin-top: 1rem;
+	color: var(--muted);
+	font-size: 0.9rem;
 }
 
 .byear-group {
@@ -633,7 +681,8 @@ main {
 	padding-left: 1.35rem;
 }
 
-.blog-archive .reveal:first-child .bitem {
+.blog-archive .reveal:not([hidden]):first-of-type .bitem,
+.blog-archive [data-post-section][hidden] + [data-post-section]:not([hidden]) .bitem {
 	border-top: none;
 }
 

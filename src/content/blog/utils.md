@@ -3,6 +3,7 @@ title: "常用工具类方法总结"
 description: "常用工具类方法总结"
 pubDate: 2023-06-06
 category: "JAVASCRIPT"
+section: "tech"
 ---
 > 写在前面
 对于前端开发过程中一些常见的方法函数，都放置在 utils 的文件夹内，此处仅对工作中常用的一些方法做总结～ <br>

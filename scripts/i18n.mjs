@@ -14,6 +14,7 @@
  *   npm run i18n            translate Chinese that changed since last run
  *   npm run i18n -- --force retranslate everything, including existing posts
  *   npm run i18n -- --check fail if English is stale (no API calls)
+ *   npm run build           runs i18n first, then astro build
  *
  * Needs either:
  *   ALIBABA_CLOUD_ACCESS_KEY_ID + ALIBABA_CLOUD_ACCESS_KEY_SECRET  (阿里云机器翻译)

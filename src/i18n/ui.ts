@@ -40,6 +40,11 @@ export const ui = {
 			toc: '目录',
 			tocAria: '文章目录',
 			langNote: '',
+			filterAria: '文章分类',
+			filterAll: '全部',
+			filterTech: '技术',
+			filterLife: '生活',
+			empty: '这个分类还没有文章。',
 		},
 		projects: {
 			title: '项目',
@@ -110,6 +115,11 @@ export const ui = {
 			toc: 'Contents',
 			tocAria: 'Table of contents',
 			langNote: 'These posts are currently written in Chinese.',
+			filterAria: 'Post sections',
+			filterAll: 'All',
+			filterTech: 'Tech',
+			filterLife: 'Life',
+			empty: 'No posts in this section yet.',
 		},
 		projects: {
 			title: 'Projects',
