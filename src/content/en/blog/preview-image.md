@@ -1,20 +1,21 @@
 ---
-title: "Picture Preview of Public Plugin Package"
-description: "Image Preview in the Public Plugin Wrapper"
+title: "Image Preview in the Public Plugin Package"
+description: "Image Preview in the Public Plugin Package"
 pubDate: 2023-03-15
 category: "VUE"
+section: "tech"
 ---
 ## Foreword
-For components that need to be reused frequently within the project, and based on the actual project environment, encapsulate some common plugins,
-This article is 'previewImage.js'
+For components that need to be frequently reused within the project, and based on the actual project environment, we encapsulate some common plugins.
+This article is for 'previewImage.js'.
 
-> Plugin encapsulated based on personal project environment, only this article introduces the idea of encapsulating Plugin, so the relevant code may not be applicable to others.
+The plugin is packaged based on a personal project environment, and this article only aims to share insights into the plugin packaging process; therefore, the associated code may not be suitable for others.
 
 ## Project Environment
 Vue 3.x + Ant Design Vue 3.x + Vite 3.x
 
 ## Background Introduction
-In the management background of research and development, the pictures that need to be previewed are involved. The UI frame' AntDesignVue3.x' is used in this way:
+In the management backend we developed, when it comes to images that need to be previewed, and in conjunction with the UI framework 'Ant Design Vue 3.x', the typical approach is as follows:
 ```vue
 <template>
   <div>
@@ -47,11 +48,11 @@ In the management background of research and development, the pictures that need
   </script>
 ```
 Of course, there are also other situations:
-1. there are many places to preview pictures in the background <br />
+1. There are many places in the backend where image previews are required.
 2. The image src needs to be dynamically modified.
 **In the above two cases, in order to avoid writing duplicate code and reduce the writing of control variables and event code, when optimizing for the code level, secondary encapsulation can be considered**
 
-## Encapsulation and Decomposition: Core Code
+## Encapsulation Decomposition: Core Code
 ``` js
 
 const container = document.createDocumentFragment();
@@ -61,19 +62,19 @@ function render(props) {
   return vm;
 }
 ```
-Based on the above code, a virtual node is created to realize the basis of single picture preview. The following is an explanation of the contents used by the way, which is to reinforce relevant technical knowledge again ~
+Based on the above code, a virtual node is created to realize the basis of single picture preview. The following is an explanation of the contents used by the way, which is regarded as another reinforcement of relevant technical knowledge ~
 
-## Encapsulation and Decomposition: render
+## Encapsulation Decomposition: render
 ``` ts
 export declare const render: RootRenderFunction<Element | ShadowRoot>;
 
 export declare type RootRenderFunction<HostElement = RendererElement> = (vnode: VNode | null, container: HostElement, isSVG?: boolean) => void;
 ```
-The 'render' function is a new function in Vue2.x <br />
+The `render` function is a new feature introduced in Vue 2.x.
 In Vue, we use template HTML syntax to build pages. Using the' render' function, we can build DOM in Js language. Because Vue is a virtual DOM, we also need to translate it into VNode function when we get the Template template. Using the' render' function to build DOM ,Vue eliminates the process of translation, thus improving performance <br />
-In the core code, the 'vueRender' function accepts two parameters. Let's take a look at the first parameter' vm'
+Within the core code, the `vueRender` function accepts two parameters. Next, let’s examine the first parameter, `vm`.
 
-## Encapsulation and Decomposition: createVNode
+## Encapsulation and decomposition: createVNode
 ``` ts
 export declare const createVNode: typeof _createVNode;
 
@@ -117,16 +118,16 @@ export declare interface VNode<HostNode = RendererNode, HostElement = RendererEl
   /* Excluded from this release type: ce */
 }
 ```
-'createVNode(Image, {...props})', accepted parameters: "defined element", "extended attribute of element" <br />
-According to actual business requirements, the first parameter (defined element) is' Image' component. In order to ensure global use, we can control variables that need to be written in general, such as component display' visible', component picture source address' src', and trigger event' events' on the component can be passed in' props. In this way, the creation of virtual nodes is realized. <br />
-Since the parameters accepted in 'render: RootRenderFunction' and 'container: HostElement' are required, let's take a look at the second parameter 'container' in the core code'
+'createVNode(Image, {...props})' accepts the following arguments: "the defined element" and "the element's extended attributes".
+According to actual business requirements, the first parameter (defined element) is' Image' component. In order to ensure global use, we can control variables that need to be written in general, such as component display' visible', component picture source address' src', and trigger event' events' on the component can be passed in' props. Thus, the creation of the virtual node is completed. <br />
+Since the 'container: HostElement' parameter accepted by 'render: RootRenderFunction' is required, let’s now examine the second parameter, 'container', in the core code.
 
-## Encapsulation and Decomposition: createDocumentFragment
-'const container = document.createDocumentFragment()'creates a new blank document fragment I .e. virtual DOM.
-DocumentFragments (en-US) are DOM nodes. They are not part of the main DOM tree. The usual use case is to create a document fragment, attach elements to the document fragment, and then attach the document fragment to the DOM tree. In the DOM tree, a document fragment is replaced by all of its child nodes. <br />
+## Encapsulated decomposition: createDocumentFragment
+`const container = document.createDocumentFragment()` creates a new empty document fragment, which serves as a virtual DOM.
+DocumentFragments (en-US) are DOM nodes. They are not part of the main DOM tree. A common use case is to create a document fragment, append elements to the fragment, and then append the fragment to the DOM tree. In the DOM tree, the document fragment is replaced by all of its child elements. <br />
 Because the document fragment exists in memory, not in the DOM tree, inserting child elements into the document fragment does not cause page reflow (calculation of element position and geometry). Therefore, using document fragments generally results in better performance.
 
-## Complete Code: previewImage.js
+## Complete code: previewImage.js
 ``` javascript
 
 let previewImageInstance;
@@ -179,7 +180,7 @@ export default previewImage;
 ```
 
 ## Actual Use
-In the page file where preview images are required
+In the page file where a preview image is required.
 ``` javascript
 
 const { proxy } = getCurrentInstance();
@@ -203,7 +204,7 @@ function render() {
 
 ```
 ## Reference Links
-- [AntDesignVue-Image](https://www.antdv.com/components/image-cn#API)(https://www.antdv.com/components/image-cn#API)
-- [vue-render](https://cn.vuejs.org/guide/extras/render-function.html)(https://cn.vuejs.org/guide/extras/render-function.html)
-- [Document.createDocumentFragment()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment)(https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment)
+-[AntDesignVue-Image](https://www.antdv.com/components/image-cn#API)(https://www.antdv.com/components/image-cn#API)
+-[Vue render function](https://cn.vuejs.org/guide/extras/render-function.html)(https://cn.vuejs.org/guide/extras/render-function.html)
+-[Document.createDocumentFragment()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment)(https://developer.mozilla.org/en-US/docs/Web/API/Document/createDocumentFragment)
 

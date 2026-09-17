@@ -1,27 +1,28 @@
 ---
 title: "Multi-tab detection to achieve anti-cheating video training"
-description: "Multi-tab detection enables anti-cheating in video training."
+description: "Multi-tab detection implemented to prevent cheating in video training."
 pubDate: 2022-12-10
 category: "REACT"
+section: "tech"
 ---
 ## Foreword
 As an Internet company based on the enterprise-level education and training industry (especially the epidemic in the past 3 years), the proportion of online training compared to offline training has increased significantly, so it is necessary to consider how to prevent cheating in the definition of training business such as training while brushing drama. <br />
-This document provides only a conceptual outline of the implementation; its content is based on my own real-world project experience and is intended for reference and mutual learning.
+Only to achieve the program to do ideas, the content of the article based on the actual individual project environment, for reference only, learn from each other
 
 ## Project Environment
 React 17.x + xgplayer
 
-## How Do Students Cheat?
-Watching the video while leaving the page, opening another monitor (or a new tab), or having the page inactive for an extended period.
+## How do students cheat?
+Leave the page in the video, open another monitor (open the new label card), and deactivate the page for a long time.
 
-First, let’s take a look at the `document.visibilityState` property. Its return value is a string, which can be one of the following: `'hidden'`, `'visible'`, or `'prerender'`.
+First of all, let's take a look at the 'document.visibilityState' attribute. The return value is a string, which is respectively 'hidden', 'visible', 'prerednder'
 
-All three of the aforementioned cheating methods will cause the `document.visibilityState` property to become `hidden`.
+All three of the above cheating methods will cause the 'document.visibilityState' property to become 'hidden'.
 
-When the value of the 'document.visibilityState' property changes, the 'visibilitychange' event is always triggered.
+When the value of the 'document.visibilityState' property changes, the 'visibilitychange' event must be triggered.
 
-## What’s next?
-In the project, we encapsulated an `pageVideo.jsx` component based on xgplayer. In addition to the standard playback logic, after initialization, we add event listeners to the video element.
+## What's next?
+In the project, the. jsx component is pageVideo based on the xgplayer package. In addition to the normal playback logic in the component, a listening event is added for the video after initialization.
 ```javascript
   // pageVideo.jsx
   useEffect(() => {
@@ -31,7 +32,7 @@ In the project, we encapsulated an `pageVideo.jsx` component based on xgplayer. 
     }
   })
 ```
-After detecting that the ‘visibilitychange’ event has been triggered, handle it in the ‘handleVisibilityChange’ callback; if the conditions for cheating are met, pause the video.
+After the 'visiblitychange' event is detected and triggered, it is processed in the callback 'handleVisiblitychange'. If the cheating criteria are met, the video is paused.
 ```javascript
   // handleVisiblitychange
   const videoDom = document.getElementsByTagName('video')[0];
@@ -39,13 +40,13 @@ After detecting that the ‘visibilitychange’ event has been triggered, handle
     videoDom && videoDom.pause();
   }
 ```
-At this point, the implementation for detecting multi-tab scenarios using the `visibilitychange` event is essentially complete. After reviewing the relevant documentation, the underlying principles become readily apparent. Next, to meet the actual business requirements, we will implement some optimizations.
+In fact, the use of' visiblitychange' event to detect multi-label scenes has been completed. After reading the corresponding content documents, it is not difficult to understand its principle. Next, in order to meet the actual business needs, some optimization
 
-## How Can We Achieve Better Interaction Design?
+## How to achieve better interaction design?
 Several factors need to be considered:
--Reminds learners of the course they are currently studying.
+-Prompt the course the learner is learning
 -Pause video playback
--Offer the choice to close this video or continue playing it.
+-Give options to close the video or continue playing the video
 
 To achieve the above points, it is necessary to cache the name of the playing video screen, cache the course logo being played, check whether the logo is consistent, and then customize the renderDom to display the pop-up window.
 ```javascript
@@ -92,7 +93,7 @@ continueBtnDom.addEventListener('click', () => {
 };
 ```
 
-In addition, the course name is cached during playback page initialization.
+In addition, the course name is cached when the playback page initializes.
 ```javascript
 useEffect(() => {
   if (playerState.title) addCacheTag(playerState.title);
@@ -104,7 +105,7 @@ useEffect(() => {
 ```
 
 ## References
-- [Detecting Whether the User Has Switched Browser Tabs or Tasks: Page Visibility](https://cloud.tencent.com/developer/article/1499018)
-- [MDN-visibilitychange](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event)
-- [Xigua Player API Documentation](http://v2.h5player.bytedance.com/api/)
+-[Determine whether the user switches browser tab or task Page Visibility](https://cloud.tencent.com/developer/article/1499018)
+-[MDN-visibilitychange](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/visibilitychange_event)
+-[Watermelon Player API Documentation](http://v2.h5player.bytedance.com/api/)
 

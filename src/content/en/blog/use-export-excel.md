@@ -1,21 +1,22 @@
 ---
 title: "Public Hooks Package Report Export useExportExcel"
-description: "Public Hook Encapsulation: Report Export — useExportExcel"
+description: "Public Hook Encapsulation: Report Export-useExportExcel"
 pubDate: 2022-11-08
 category: "HOOKS"
+section: "tech"
 ---
 ## Foreword
-For front-end developers who frequently build enterprise management backends, working with tables to manipulate data is essential. When refactoring existing projects, it’s a good practice to encapsulate some reusable custom hooks.
-This article is 'useExportExcel.js'
+For front-end developers who frequently build enterprise management backends, using tables to handle data is essential. When optimizing the code of existing projects, it’s a good practice to encapsulate some reusable hooks.
+This article is 'useExportExcel.js'.
 
-Hooks encapsulated based on a personal project environment; this article only shares insights and best practices for hook encapsulation, so the accompanying code may not be directly applicable to others.
+Hooks encapsulated based on a personal project environment; this article only shares insights and best practices for hook encapsulation, so the associated code may not be suitable for others.
 
 ## Project Environment
 Vue 3.x + Ant Design Vue 3.x + Vite 3.x
 
 For the biggest role of the enterprise management background, it is used to manage various data conditions in the enterprise. At the same time, based on the actual business process, customers have large-scale reporting requirements at the end of the year (middle). Therefore, document output in the form of data reports is essential. This article is based on the Hooks-Export Data Report, which is encapsulated in this common demand scenario.
 
-## Encapsulation Thinking: Report Data Sources
+## Encapsulation Thinking: Report Data Source
 -Backend API returns data <br>
 The back end returns a binary blob file, and the front end uses the blob to download it, that is, refer to the method of ['useDownloadFile.js'](/en/blog/use-download-file/).
 -Export interface data from the frontend <br>
@@ -62,13 +63,13 @@ const exportByArray = options => {
 ```
 
 ## Sheet.js: A Method for Generating Reports on the Front End
-The 'utils.aoa_to_sheet ','utils.book_new','utils.book_append_sheet', and 'writeFile' used in the front-end report generation method are all derived from [SheetJS](https://docs.sheetjs.com/).
+The 'utils.ao_to_sheet ','utils.book_new','utils.book_append_sheet', and 'writeFile' used in the front-end report generation method are all derived from [SheetJS](https://docs.sheetjs.com/).
 
 ---
 
-Step1: Project installation dependency 'yarn add xlsx'
+Step 1: Install the 'xlsx' dependency for the project using `yarn add xlsx`.
 
-Step2: Introducing 'import { utils, writeFile } from 'xlsx' in the Hooks file''
+Step 2: In the Hooks file, import 'import { utils, writeFile } from "xlsx"'.
 
 Step3: Refer to the official API and improve the front-end export method in Hooks [SheetJS-Utility Functions](https://docs.sheetjs.com/docs/api/utilities)
 
@@ -76,19 +77,19 @@ Step3: Refer to the official API and improve the front-end export method in Hook
 Converting a two-dimensional array into a sheet will automatically process data of types such as number, string, boolean, boolean, date, etc.
 
 -utils.table_to_sheet <br>
-If the dom of a table is directly converted into a sheet, the colspan and rowspan will be automatically identified and converted into corresponding cells for merging.
+Directly converting a table’s DOM into a sheet will automatically recognize `colspan` and `rowspan` attributes and convert them into the corresponding merged cells.
 
 -utils.json_to_sheet <br>
-convert an array of objects key-value into a sheet. you can set the header
+Convert an array of object key-value pairs into a sheet, with the option to include a header.
 
-> These three methods are all SheetJS export methods. There are differences. Considering the actual data, the last choice is'utils. aoa_to_sheet '. The other methods can be found in the official document.
+> These three methods are all SheetJS export methods. There are differences. Considering the actual data, the last choice is'utils. ao_to_sheet '. The other methods can be found in the official document.
 
 ---
 
 The above is a complete report export process.
 'utils.book_new' => Create a workbook
 'utils.aoa_to_sheet' => Convert source data to a worksheet
-'utils.book_append_sheet' => Append a worksheet to the workbook
+'utils.book_append_sheet' => Insert a worksheet into the workbook
 'writeFile' => Call download
 
 ## Encapsulation and Decomposition: Optimization of Data Export from Backend APIs

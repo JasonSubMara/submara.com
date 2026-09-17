@@ -3,6 +3,7 @@ title: "Summary of common tool class methods"
 description: "Summary of Common Utility Methods"
 pubDate: 2023-06-06
 category: "JAVASCRIPT"
+section: "tech"
 ---
 > Write in front
 For some common methods and functions in the front-end development process, they are all placed in the utils folder. only some methods commonly used in the work are summarized here ~ <br>
@@ -37,7 +38,7 @@ export const removeStorage = name => {
   window.localStorage.removeItem(name);
 };
 ```
-## Storage sessionStorage
+## Storing sessionStorage
 ``` javascript
 export const setSessionStorage = (name, content) => {
   if (!name) return;
@@ -90,7 +91,7 @@ export const downloadFile = (path) => {
   };
 };
 ```
-## File size formatting
+## File Size Formatting
 ``` javascript
 export const formatFileSize = (bytes, decimalPoint = 2) => {
   if (bytes === 0) return '0 Bytes';
@@ -175,7 +176,7 @@ export const on = (function () {
   }
 })();
 ```
-## Unbind event
+## Unbind Event
 ``` javascript
 /**
 * @description 解绑事件 off(element, event, handler)
@@ -272,7 +273,7 @@ export const findParentNode = (tree: any = [], id: string | number, target = 'id
 };
 ```
 
-## Filter two arrays with different elements
+## Filter the different elements of two arrays
 ```javascript
 export function getArrayDiff(arr1, arr2) {
   return arr1.concat(arr2).filter((item, index, arr) => arr.indexOf(item) === arr.lastIndexOf(item));

@@ -3,6 +3,7 @@ title: "Public Hooks package file download useDownloadBlob"
 description: "Public Hooks package file download useDownloadBlob"
 pubDate: 2023-06-21
 category: "HOOKS"
+section: "tech"
 ---
 ## Foreword
 For front-end development that often needs to develop enterprise management background, it is essential to use tables to operate on data and encapsulate some public Hooks when optimizing code for existing projects.
@@ -13,7 +14,7 @@ And in the previous article has summarized the package 'useDownloadFile.js' rela
 ## Project Environment
 Vue 3.x + Ant Design Vue 3.x + Vite 3.x
 
-## encapsulation decomposition: create a tag download file
+## package decomposition: create a tag download file
 ```javascript
 export function createDownload(blob, fileName, fileType) {
   if (!blob || !fileName || !fileType) return;
@@ -33,7 +34,7 @@ export function createDownload(blob, fileName, fileType) {
 }
 ```
 
-## Encapsulation and Decomposition: Downloading Blob Files
+## Package decomposition: download blob file
 ```javascript
 const downloadBlob = (url, fileName = '', fileType = '', autoDownload = false) => {
   return new Promise((resolve, reject) => {
@@ -70,11 +71,11 @@ const downloadBlob = (url, fileName = '', fileType = '', autoDownload = false) =
 };
 ```
 
-I believe that some readers have seen that the above two pieces of code are consistent with the' useDownloadFile.js' content, which is also due to the consideration of code optimization in actual work. The package should be as modular as possible, so that the content is still applicable in dealing with multiple scenarios. The previous encapsulation 'useDownloadFile' can already solve the requirements for file downloading in the management background. Combined with actual business, when multiple data in the same user/business need to be managed and packaged in a unified way, you can try to encapsulate the downloaded file compression package to solve the business scenario. The following section introduces the relevant implementation methods and encapsulation strategies.
+I believe that some readers have seen that the above two pieces of code are consistent with the' useDownloadFile.js' content, which is also due to the consideration of code optimization in actual work. The package should be as modular as possible, so that the content is still applicable in dealing with multiple scenarios. The previous encapsulation 'useDownloadFile' can already solve the requirements for file downloading in the management background. Combined with actual business, when multiple data in the same user/business need to be managed and packaged in a unified way, you can try to encapsulate the downloaded file compression package to solve the business scenario. The following content is to introduce the relevant implementation methods and packaging ideas.
 
-## Encapsulation and Decomposition: JavaScript Compression — JSZip
+## Package decomposition: JS compression -- JSZip
 'A library for creating, reading and editing .zip files with JavaScript, with a lovely and simple API .'
-JSZip supports various types of resources' uint8array, blob, arraybuffer, nodebuffer, string', etc. It is very suitable for combining with existing packages. Two APIs are actually used: `zip.file()` and `zip.generateAsync()`. The relevant API documents have been introduced in great detail, so I won't repeat them here. after all, the official documents are still very good ~ Promise style API is very comfortable to use ~
+JSZip supports various types of resources' uint8array, blob, arraybuffer, nodebuffer, string', etc. It is very suitable for combining with existing packages. There are two APIs actually used, namely zip.file() and zip.generateAsync(). The relevant API documents have been introduced in great detail, so I won't repeat them here. after all, the official documents are still very good ~ Promise style API is very comfortable to use ~
 ```javascript
 const zip = new JSZip(); // 创建一个Zip对象
 for (let i = 0, len = fileList.length; i < len; i++) {
@@ -90,7 +91,7 @@ infoModal && infoModal.destroy();
 zip.generateAsync({ type: 'blob' }  // 在当前文件夹级别生成完整的 zip 文件
 ```
 
-## Component Decomposition: User Experience Design
+## Package Decomposition: User Experience Design
 During the download process, the Ant Design Vue framework used in conjunction with the project can enhance the user's perception of file download progress.
 
 ```javascript
@@ -164,7 +165,7 @@ const downloadZip = async (fileList = [], fileName) => {
 Here, it is the main content of the previous 'useDownloadFile' transformation ~
 In actual work, in fact, a good habit is to keep the code "updated", after all, with the passage of time, everyone will harvest growth, then the code written before is more or less unreasonable. Or maybe you took over the "excrement mountain" code buried by your predecessor, but after all, not every boss/company is willing to give you time to drastically reconstruct ~ not only to encapsulate Hooks, but also to optimize the code with spare time. after all, in this "cold environment", proper optimization is also part of improving human efficiency ~
 
-## Complete code for useDownloadFile.js
+## useDownloadFile.js complete code
 ```javascript
 
 export function useDownloadFile() {
@@ -303,9 +304,9 @@ export function useDownloadFile() {
 }
 ```
 
-## Notes and Remarks
+## Notes
 Since this article is based on the optimization of the actual package, the Hooks code in the actual project is still called useDownloadFile. [Optimize code/overlay function without destroying the original structure or introducing as much as possible]]
 
 ## Reference Links
-- [JSZip](https://stuk.github.io/jszip/documentation/api_jszip.html)
+-[JSZip](https://stuk.github.io/jszip/documentation/api_jszip.html)
 

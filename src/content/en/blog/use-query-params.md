@@ -1,14 +1,15 @@
 ---
 title: "useQueryParams of request parameters encapsulated by public Hooks"
-description: "Request Parameter Encapsulation with Public Hooks: useQueryParams"
+description: "useQueryParams of request parameters encapsulated by public Hooks"
 pubDate: 2022-10-22
 category: "HOOKS"
+section: "tech"
 ---
 ## Foreword
-For front-end developers who frequently build enterprise management backends, working with tables to manipulate data is essential. When refactoring existing projects, it’s a good practice to encapsulate some reusable custom hooks.
-This article is 'useQueryParams.js'
+For front-end developers who frequently build enterprise management backends, using tables to handle data is essential. When optimizing the code of existing projects, it’s a good practice to encapsulate some reusable hooks.
+This article is for 'useQueryParams.js'.
 
-Hooks encapsulated based on a personal project environment; this article only shares insights and best practices for hook encapsulation, so the accompanying code may not be directly applicable to others.
+Hooks encapsulated based on a personal project environment; this article only shares insights and best practices for hook encapsulation, so the associated code may not be suitable for others.
 
 ## Project Environment
 Vue 3.x + Ant Design Vue 3.x + Vite 3.x
@@ -21,15 +22,15 @@ const defaultParams = clone(params);  // 作为Hooks被使用后，克隆页面�
 const queryParams = ref({ ...defaultParams });
 ```
 
-## Encapsulation decomposition: merge parameters
+## Encapsulation Decomposition: Merge Parameters
 ```javascript
 const mergeParams = params => {
   queryParams.value = Object.assign({}, queryParams.value, params);
 };
 ```
-The usage scenario of merging parameters is that some dynamic parameters of the requested data in the page, such as subcomponents (pop-up window Modal, drawer Drawer), etc. are opened and the requested data (detailed Table, editing information Info) is required at the same time, and the interface is often called with a corresponding unique Key.
+The usage scenario of merging parameters is that some dynamic parameters of the requested data in the page, such as subcomponents (pop-up window Modal, drawer Drawer), etc. are opened and the requested data (detailed Table, editing information Info) is required at the same time, and the interface is often called by corresponding unique Key.
 
-### Merge Parameters-Example
+### Merge Parameters -- Example
 > Code examples explain only merge parameter mergeParams usage and only key usage
 
 Parent component code:
@@ -51,7 +52,7 @@ Parent component code:
   }
 </script>
 ```
-Sub-component code:
+Child component code:
 ```vue
 <script setup>
 watch(
@@ -69,7 +70,7 @@ watch(
 </script>
 ```
 
-## useQueryParams.js complete code
+## Complete code for useQueryParams.js
 ```javascript
 
 export function useQueryParams(params) {

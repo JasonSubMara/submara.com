@@ -1,21 +1,22 @@
 ---
 title: "Public Hooks package file download useDownloadFile"
-description: "File Download Wrapper for Public Hooks: useDownloadFile"
+description: "File Download Hook Encapsulation: useDownloadFile"
 pubDate: 2022-11-03
 category: "HOOKS"
+section: "tech"
 ---
 ## Foreword
-For front-end developers who frequently build enterprise management backends, working with tables to manipulate data is essential. When refactoring existing projects, it’s a good practice to encapsulate some reusable custom hooks.
-This article is 'useDownloadFile.js'
+For front-end developers who frequently build enterprise management backends, using tables to handle data is essential. When optimizing the code of existing projects, it’s a good practice to encapsulate some reusable hooks.
+This article is 'useDownloadFile.js'.
 
-Hooks encapsulated based on a personal project environment; this article only shares insights and best practices for hook encapsulation, so the accompanying code may not be directly applicable to others.
+Hooks encapsulated based on a personal project environment; this article only shares insights and best practices for hook encapsulation, so the associated code may not be suitable for others.
 
 ## Project Environment
 Vue 3.x + Ant Design Vue 3.x + Vite 3.x
 
 For all kinds of resource files (pictures, documents, audio and video, etc.) that are common in the enterprise management background, it is normal to download and save them locally. In order to ensure uniformity and avoid repeated writing of redundant codes in each single-page file, this method is encapsulated.
 
-## Prerequisites for Encapsulation: Method Comparisons
+## Prerequisites for Encapsulation: Comparison of Methods
 
 | Method | Operating Principle | Advantages | Disadvantages |
 | --- | --- | --- | --- |
@@ -26,7 +27,7 @@ For all kinds of resource files (pictures, documents, audio and video, etc.) tha
 
 In summary and combined with the actual project, and finally use the Blob object to package the download file method.
 
-## Encapsulation and Decomposition: Download the Core Code
+## Encapsulation Decomposition: Download the Core Code
 ```javascript
 xhr.onloadend = function (e) {
   if (e.target.status === 200 || e.target.status === 304) {

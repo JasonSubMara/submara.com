@@ -3,17 +3,18 @@ title: "Table Data useTableData for Public Hooks Encapsulation"
 description: "Table Data Hook Encapsulation: useTableData"
 pubDate: 2022-10-21
 category: "HOOKS"
+section: "tech"
 ---
 ## Foreword
-For front-end developers who frequently build enterprise management backends, working with tables to manipulate data is essential. When refactoring existing projects, it’s a good practice to encapsulate some reusable custom hooks.
-This article is for 'useTableData.js'/'useTableData.ts'
+For front-end developers who frequently build enterprise management backends, using tables to handle data is essential. When optimizing the code of existing projects, it’s a good practice to encapsulate some reusable hooks.
+This article is 'useTableData.js'/'useTableData.ts'
 
-Hooks encapsulated based on a personal project environment; this article only shares insights and best practices for hook encapsulation, so the accompanying code may not be directly applicable to others.
+Hooks encapsulated based on a personal project environment; this article only shares insights and best practices for hook encapsulation, so the associated code may not be suitable for others.
 
 ## Project Environment
 Vue 3.x + Ant Design Vue 3.x + Vite 3.x
 
-## Encapsulation and Decomposition: Declaring Variables
+## Encapsulation Decomposition: Declaring Variables
 ```javascript
 
 const loading = ref(false);        // 表格数据UI交互Loading
@@ -23,8 +24,8 @@ const totalElements = ref(0);      // 总数据量totalElements
 
 Whether you have used Ant Design Vue, Element UI or other UI FrameWork frameworks, what you need in the form must be tableData and totalElements.
 
-## Encapsulation and Decomposition: Requesting the API
-> The following code only explains the encapsulation idea
+## Encapsulation decomposition: request interface
+The following code only illustrates the concept of encapsulation.
 ```javascript
 const getTableData = async() => {
   ***
@@ -38,7 +39,7 @@ const getTableData = async() => {
   totalElements.value = total
 }
 ```
-Interface request table data, one of the most basic "add, delete, modify and check", for the back-end to provide interfaces and related code output specifications after the convention, package Hooks at the same time to consider whether the tableData can be directly assigned by the data deconstructed content, or need to be secondary processing
+Interface request table data, one of the most basic "add, delete, modify and check", for the back-end to provide interfaces and related code output specifications after the convention, package Hooks at the same time to consider whether the tableData can be directly assigned by data deconstructed content, or need to be secondary processing
 
 ## Package decomposition: filter query and reset query
 ```javascript
@@ -55,7 +56,7 @@ const resetSearch = async () => {
 };
 ```
 
-## Encapsulation and Decomposition: Retrieving Paginator Configuration
+## Package decomposition: get the pager configuration
 > The following packages are based on the project environment Ant Design Vue 3.x
 ```javascript
 const getPaginationOptions = () => {
@@ -169,7 +170,7 @@ export function useTableData(apiInterface, queryParams, options = {}) {
 }
 ```
 
-## Postscript | Complete Code for useTableData.ts
+## Postscript | useTableData.ts complete code
 Based on reader feedback from [Nuggets](https://juejin.cn/post/7171784482804989959), the ts version of the code is now updated for use. The original text has explained the relevant packaging ideas ~
 
 ```typescript
