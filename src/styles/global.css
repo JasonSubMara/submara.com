@@ -979,6 +979,173 @@ footer a:hover {
 	margin: 1.5rem 0;
 }
 
+.prose .img-zoom {
+	appearance: none;
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	margin: 1.5rem 0;
+	padding: 0;
+	border: none;
+	background: none;
+	font: inherit;
+	color: inherit;
+	cursor: zoom-in;
+	text-align: left;
+	overflow: hidden;
+}
+
+.prose .img-zoom img {
+	margin: 0;
+	transition:
+		transform 0.25s ease,
+		filter 0.25s ease;
+}
+
+.prose .img-zoom::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: rgba(26, 26, 26, 0.18);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	pointer-events: none;
+}
+
+.prose .img-zoom-hint {
+	position: absolute;
+	right: 0.7rem;
+	bottom: 0.7rem;
+	z-index: 1;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 999px;
+	border: 1px solid var(--border);
+	background-color: var(--surface);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%231a1a1a' stroke-width='1.8' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 1.05rem;
+	opacity: 0;
+	transform: translateY(6px);
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
+	pointer-events: none;
+}
+
+.prose .img-zoom:hover img,
+.prose .img-zoom:focus-visible img {
+	transform: scale(1.015);
+	filter: brightness(0.96);
+}
+
+.prose .img-zoom:hover::after,
+.prose .img-zoom:focus-visible::after {
+	opacity: 1;
+}
+
+.prose .img-zoom:hover .img-zoom-hint,
+.prose .img-zoom:focus-visible .img-zoom-hint {
+	opacity: 1;
+	transform: none;
+}
+
+.prose .img-zoom:focus-visible {
+	outline: 2px solid var(--fg);
+	outline-offset: 3px;
+}
+
+dialog.image-lightbox {
+	padding: 0;
+	border: none;
+	background-color: transparent;
+}
+
+dialog.image-lightbox[open] {
+	display: grid;
+	place-items: center;
+	width: 100vw;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	background-color: rgba(26, 26, 26, 0.82);
+	cursor: zoom-out;
+	animation: lightbox-fade 0.2s ease;
+}
+
+dialog.image-lightbox::backdrop {
+	background-color: rgba(26, 26, 26, 0.82);
+}
+
+dialog.image-lightbox[open] img {
+	display: block;
+	max-width: min(96vw, 1280px);
+	max-height: calc(100dvh - 3rem);
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	border: 1px solid var(--border);
+	background: var(--surface);
+	box-shadow: 0 18px 48px rgba(26, 26, 26, 0.28);
+	cursor: zoom-out;
+	animation: lightbox-zoom 0.22s ease;
+}
+
+dialog.image-lightbox .image-lightbox-close {
+	position: fixed;
+	top: 1.15rem;
+	right: clamp(0.75rem, 3vw, 1.5rem);
+	z-index: 1;
+	width: 2.5rem;
+	height: 2.5rem;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 1px solid rgba(245, 242, 237, 0.28);
+	border-radius: 999px;
+	background: rgba(26, 26, 26, 0.45);
+	color: var(--bg);
+	cursor: pointer;
+}
+
+dialog.image-lightbox .image-lightbox-close:hover,
+dialog.image-lightbox .image-lightbox-close:focus-visible {
+	background: rgba(26, 26, 26, 0.7);
+	outline: 2px solid var(--bg);
+	outline-offset: 2px;
+}
+
+dialog.image-lightbox .image-lightbox-close svg {
+	width: 1.05rem;
+	height: 1.05rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+}
+
+@keyframes lightbox-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes lightbox-zoom {
+	from {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
 .prose hr {
 	border: none;
 	border-top: 1px solid var(--border);

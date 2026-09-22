@@ -1,6 +1,7 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
 import PostItem from '../components/PostItem.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { getLocalizedPosts } from '../i18n/posts';
@@ -65,6 +66,7 @@ const related = (await getLocalizedPosts(locale))
 			}
 		</div>
 	</main>
+	<ImageLightbox openLabel={t.blog.imagePreview} closeLabel={t.blog.imageClose} />
 </SiteLayout>
 
 <style>

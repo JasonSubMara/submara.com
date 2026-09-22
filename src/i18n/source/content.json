@@ -21,6 +21,41 @@
 		"妙才的博客": "独自开发者+莆田鞋贩子 VX: Pls-recovery"
 	},
 	"projects": {
+		"vpp-ai-assistant": {
+			"title": "电力交易智能助手",
+			"role": "前端开发工程师",
+			"period": "2025.10 – 至今",
+			"summary": "面向电力交易场景的智能助手。接入多种大模型，通过 Function Calling 与 MCP 打通本地业务与外部数据，并用向量化知识库与角色化会话提升回答准确性。",
+			"links": [
+				{
+					"label": "访问项目",
+					"url": "https://www.yunchuangenergy.com/ai-chat/agent"
+				}
+			],
+			"sections": [
+				{
+					"title": "模型接入与本地 Tool",
+					"items": [
+						"接入多种大模型，按业务场景灵活切换模型能力。",
+						"使用 Function Calling 将本地数据接口包装为 Tool，供大模型按需调用业务数据。"
+					]
+				},
+				{
+					"title": "MCP 与知识库扩展",
+					"items": [
+						"引入 MCP，让大模型能够调用外部数据源，突破本地接口边界。",
+						"通过向量化模型处理业务文档，扩展整体知识库，支撑问答检索。"
+					]
+				},
+				{
+					"title": "角色化协作与交叉验证",
+					"items": [
+						"在会话中将大模型角色化，分别处理特定类型的数据任务。",
+						"多角色互相验证输出结果，提高电力交易相关数据的准确性。"
+					]
+				}
+			]
+		},
 		"vpp-trading-platform": {
 			"title": "电力交易辅助-虚拟电厂融合平台",
 			"role": "前端开发工程师",

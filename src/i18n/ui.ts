@@ -45,6 +45,8 @@ export const ui = {
 			filterTech: '技术',
 			filterLife: '生活',
 			empty: '这个分类还没有文章。',
+			imagePreview: '查看大图',
+			imageClose: '关闭预览',
 		},
 		projects: {
 			title: '项目',
@@ -120,6 +122,8 @@ export const ui = {
 			filterTech: 'Tech',
 			filterLife: 'Life',
 			empty: 'No posts in this section yet.',
+			imagePreview: 'View larger image',
+			imageClose: 'Close preview',
 		},
 		projects: {
 			title: 'Projects',

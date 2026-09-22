@@ -1,6 +1,7 @@
 import { contentEn, contentZh } from '../i18n/content';
 import type { Locale } from '../i18n/config';
 import lzdxeduCover from '../assets/lzdxedu.png';
+import vppAiCover from '../assets/vpp-ai-bot.png';
 import vppCover from '../assets/vpp.png';
 
 export const techStack = [
@@ -33,6 +34,12 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+	{
+		slug: 'vpp-ai-assistant',
+		...contentZh.projects['vpp-ai-assistant'],
+		image: vppAiCover.src,
+		tags: ['Vue 3', 'Ant Design X', 'Qwen3.8', '百炼 WebSearch'],
+	},
 	{
 		slug: 'vpp-trading-platform',
 		...contentZh.projects['vpp-trading-platform'],

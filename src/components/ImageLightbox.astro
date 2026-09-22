@@ -1,0 +1,97 @@
+---
+interface Props {
+	openLabel: string;
+	closeLabel: string;
+}
+
+const { openLabel, closeLabel } = Astro.props;
+---
+
+<dialog
+	class="image-lightbox"
+	data-image-lightbox
+	data-open-label={openLabel}
+	data-close-label={closeLabel}
+	aria-label={openLabel}
+>
+	<img alt="" />
+	<button type="button" class="image-lightbox-close" data-lightbox-close aria-label={closeLabel}>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M6 6l12 12M18 6L6 18"></path>
+		</svg>
+	</button>
+</dialog>
+
+<script>
+	function previewSrc(img: HTMLImageElement) {
+		const bestFromSrcset = (img.getAttribute('srcset') || '')
+			.split(',')
+			.map((part) => part.trim().split(/\s+/))
+			.reduce<{ url: string; width: number } | null>((best, [url, descriptor]) => {
+				if (!url) return best;
+				const width = descriptor?.endsWith('w') ? Number.parseInt(descriptor, 10) : 0;
+				if (!best || width > best.width) return { url, width };
+				return best;
+			}, null);
+
+		return bestFromSrcset?.url || img.currentSrc || img.src;
+	}
+
+	function enhanceImages(article: Element, openLabel: string) {
+		article.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+			if (img.closest('a, button, .img-zoom')) return;
+			if (!img.src && !img.currentSrc) return;
+
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'img-zoom';
+			button.setAttribute('aria-label', img.alt ? `${openLabel}: ${img.alt}` : openLabel);
+
+			const hint = document.createElement('span');
+			hint.className = 'img-zoom-hint';
+			hint.setAttribute('aria-hidden', 'true');
+
+			img.replaceWith(button);
+			button.append(img, hint);
+		});
+	}
+
+	function initImageLightbox() {
+		const article = document.querySelector('article.prose');
+		const dialog = document.querySelector<HTMLDialogElement>('[data-image-lightbox]');
+		if (!article || !dialog) return;
+
+		const dialogImg = dialog.querySelector('img');
+		if (!dialogImg) return;
+
+		const openLabel = dialog.dataset.openLabel ?? 'View image';
+		enhanceImages(article, openLabel);
+
+		if (dialog.dataset.bound === 'true') return;
+		dialog.dataset.bound = 'true';
+
+		const close = () => {
+			if (dialog.open) dialog.close();
+		};
+
+		article.addEventListener('click', (event) => {
+			const trigger = (event.target as HTMLElement | null)?.closest('.img-zoom');
+			if (!(trigger instanceof HTMLButtonElement)) return;
+
+			const img = trigger.querySelector('img');
+			if (!img) return;
+
+			dialogImg.src = previewSrc(img);
+			dialogImg.alt = img.alt || '';
+			dialog.showModal();
+		});
+
+		dialog.addEventListener('click', close);
+		dialog.addEventListener('close', () => {
+			dialogImg.removeAttribute('src');
+			dialogImg.alt = '';
+		});
+	}
+
+	initImageLightbox();
+</script>

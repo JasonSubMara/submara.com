@@ -21,6 +21,41 @@
 		"妙才的博客": "Alone developer Putian shoe dealer VX: Pls-recovery"
 	},
 	"projects": {
+		"vpp-ai-assistant": {
+			"title": "Power Trading Intelligent Assistant",
+			"role": "Frontend Engineer",
+			"period": "Oct 2025 – Present",
+			"summary": "An intelligent assistant for power trading. It connects multiple large language models, uses Function Calling and MCP to reach local business data and external sources, and improves answer accuracy with a vectorized knowledge base and role-based conversations.",
+			"links": [
+				{
+					"label": "Access Project",
+					"url": "https://www.yunchuangenergy.com/ai-chat/agent"
+				}
+			],
+			"sections": [
+				{
+					"title": "Model Access and Local Tools",
+					"items": [
+						"Connect multiple large language models and switch capabilities by business scenario.",
+						"Wrap local data APIs as tools with Function Calling so the model can query business data on demand."
+					]
+				},
+				{
+					"title": "MCP and Knowledge Base Expansion",
+					"items": [
+						"Introduce MCP so the model can call external data sources beyond local APIs.",
+						"Process business documents with embedding models to expand the knowledge base for retrieval-augmented answers."
+					]
+				},
+				{
+					"title": "Role-based Collaboration and Cross-validation",
+					"items": [
+						"Assign LLM roles in a conversation to handle specific types of data tasks.",
+						"Have roles cross-check each other to improve the accuracy of power-trading data."
+					]
+				}
+			]
+		},
 		"vpp-trading-platform": {
 			"title": "Power Trading Assistance-Virtual Power Plant Fusion Platform",
 			"role": "Frontend Development Engineer",
