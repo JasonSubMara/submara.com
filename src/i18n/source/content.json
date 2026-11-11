@@ -21,6 +21,41 @@
 		"妙才的博客": "独自开发者+莆田鞋贩子 VX: Pls-recovery"
 	},
 	"projects": {
+		"qing-fu-shou-she": {
+			"title": "青蚨守舍",
+			"role": "独立开发",
+			"period": "2026.11 – 至今",
+			"summary": "我的第一款 iOS 记账应用。记收支、管账户，账本默认留在本机，需要时经 iCloud 在自己的设备之间同步。",
+			"links": [
+				{ "label": "App Store", "url": "https://apps.apple.com/app/id6825598474" },
+				{ "label": "TestFlight", "url": "https://testflight.apple.com/join/zWd6UxkE" },
+				{ "label": "隐私政策", "url": "/qingfushoushe/privacy/" },
+				{ "label": "支持", "url": "/qingfushoushe/support/" }
+			],
+			"sections": [
+				{
+					"title": "产品",
+					"items": [
+						"面向个人的中文记账：收入、支出、转账，以及存款、钱包、理财、固定资产、信用卡和贷款等账户。",
+						"首页看净资产与预算执行，账单、分析和「我的」页覆盖日常记账到数据导出。"
+					]
+				},
+				{
+					"title": "数据与隐私",
+					"items": [
+						"账本默认只保存在本机。打开 iCloud 后，只在同一 Apple 账号下的设备之间同步，不上传到应用方服务器。",
+						"没有埋点、广告和第三方 SDK。隐私政策与支持页放在本站。"
+					]
+				},
+				{
+					"title": "怎么做出来的",
+					"items": [
+						"用 Lovart 做品牌与页面，再用 AirBuild 完成 iOS 开发、真机测试和上架。",
+						"已上架美国、香港、台湾、日本、新加坡、澳门的 App Store。"
+					]
+				}
+			]
+		},
 		"vpp-ai-assistant": {
 			"title": "电力交易智能助手",
 			"role": "前端开发工程师",

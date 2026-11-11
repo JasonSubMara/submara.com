@@ -21,6 +21,53 @@
 		"妙才的博客": "Alone developer Putian shoe dealer VX: Pls-recovery"
 	},
 	"projects": {
+		"qing-fu-shou-she": {
+			"title": "青蚨守舍",
+			"role": "Independent Developer",
+			"period": "Nov 2026 – Present",
+			"summary": "My first iOS bookkeeping app. Record income and expenses, manage accounts, keep the ledger on device by default, and sync it across your own devices with iCloud when you want.",
+			"links": [
+				{
+					"label": "App Store",
+					"url": "https://apps.apple.com/app/id6825598474"
+				},
+				{
+					"label": "TestFlight",
+					"url": "https://testflight.apple.com/join/zWd6UxkE"
+				},
+				{
+					"label": "Privacy Policy",
+					"url": "/qingfushoushe/privacy/"
+				},
+				{
+					"label": "Support",
+					"url": "/qingfushoushe/support/"
+				}
+			],
+			"sections": [
+				{
+					"title": "Product",
+					"items": [
+						"A personal bookkeeping app in Chinese: income, expenses, transfers, plus accounts for deposits, wallets, investments, fixed assets, credit cards, and loans.",
+						"The home screen shows net worth and budget progress. Bills, analysis, and profile cover day-to-day bookkeeping through data export."
+					]
+				},
+				{
+					"title": "Data and Privacy",
+					"items": [
+						"The ledger stays on the device by default. With iCloud on, it syncs only across devices signed in to the same Apple Account, and is not uploaded to an app server.",
+						"No analytics, ads, or third-party SDKs. The privacy policy and support page live on this site."
+					]
+				},
+				{
+					"title": "How it was built",
+					"items": [
+						"Brand and screens came from Lovart. AirBuild handled the iOS build, device testing, and App Store submission.",
+						"Available on the App Store in the United States, Hong Kong, Taiwan, Japan, Singapore, and Macau."
+					]
+				}
+			]
+		},
 		"vpp-ai-assistant": {
 			"title": "Power Trading Intelligent Assistant",
 			"role": "Frontend Engineer",

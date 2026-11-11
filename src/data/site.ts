@@ -1,6 +1,7 @@
 import { contentEn, contentZh } from '../i18n/content';
 import type { Locale } from '../i18n/config';
 import lzdxeduCover from '../assets/lzdxedu.png';
+import qingfuCover from '../assets/2026/青蚨守舍-首页.png';
 import vppAiCover from '../assets/vpp-ai-bot.png';
 import vppCover from '../assets/vpp.png';
 
@@ -34,6 +35,12 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+	{
+		slug: 'qing-fu-shou-she',
+		...contentZh.projects['qing-fu-shou-she'],
+		image: qingfuCover.src,
+		tags: ['iOS', 'iCloud', 'AirBuild'],
+	},
 	{
 		slug: 'vpp-ai-assistant',
 		...contentZh.projects['vpp-ai-assistant'],
