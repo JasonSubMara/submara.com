@@ -10,7 +10,7 @@ REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 BLOG_ROOT="$(dirname "$REPO_DIR")"
 SITE_DIR="${SITE_DIR:-$BLOG_ROOT/dist}"
 LOG_FILE="${LOG_FILE:-$BLOG_ROOT/deploy.log}"
-CRON_LINE="* * * * * REPO_DIR=$REPO_DIR SITE_DIR=$SITE_DIR /bin/bash $REPO_DIR/scripts/deploy.sh --if-changed >> $LOG_FILE 2>&1"
+CRON_LINE="* * * * * HOME=$HOME REPO_DIR=$REPO_DIR SITE_DIR=$SITE_DIR /bin/bash $REPO_DIR/scripts/deploy.sh --if-changed >> $LOG_FILE 2>&1"
 
 if [[ "$(basename "$REPO_DIR")" != "repo" ]]; then
 	printf 'expected this script to live in <blog>/repo/scripts, current repo: %s\n' "$REPO_DIR" >&2

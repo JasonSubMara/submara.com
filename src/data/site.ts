@@ -193,6 +193,7 @@ export function getProject(slug: string) {
 }
 
 export const friends = [
+	{ name: 'SkyWT', url: 'https://skywt.cn/' },
 	{ name: '张洪Heo', url: 'https://blog.zhheo.com/' },
 	{ name: 'Kai', url: 'https://kaiyi.cool/' },
 	{ name: 'Riri', url: 'https://daydreamer-riri.me/' },

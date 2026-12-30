@@ -38,9 +38,35 @@ need() {
 	fi
 }
 
+use_node_22() {
+	export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+	if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+		# nvm is required on this server because the system Node is 18.
+		# shellcheck disable=SC1091
+		. "$NVM_DIR/nvm.sh"
+		nvm use 22 >/dev/null || true
+	fi
+
+	local candidate
+	for candidate in \
+		"$HOME/.nvm/versions/node"/v22*/bin \
+		"$HOME/.local/node22/bin" \
+		/usr/local/node22/bin \
+		/usr/local/bin
+	do
+		if [[ -x "$candidate/node" ]]; then
+			export PATH="$candidate:$PATH"
+			break
+		fi
+	done
+}
+
+use_node_22
+
 need git
 need npm
 need rsync
+need node
 
 if [[ ! -d "$REPO_DIR/.git" ]]; then
 	log "not a git repo: $REPO_DIR"
