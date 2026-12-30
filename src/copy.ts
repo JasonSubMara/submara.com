@@ -80,7 +80,7 @@ export const copy = {
 		message: '这个页面不存在，或已经搬家了。',
 		backHome: '返回主页',
 	},
-	footer: '个人博客、随笔与简历',
+	footer: '个人博客与随笔',
 } as const;
 
 export function pageTitle(page: string) {
