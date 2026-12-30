@@ -15,6 +15,7 @@ REPO_DIR="${REPO_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 SITE_DIR="${SITE_DIR:-$(dirname "$REPO_DIR")/dist}"
 BRANCH="${BRANCH:-main}"
 LOCK_DIR="${LOCK_DIR:-/tmp/submara-deploy.lock}"
+STAMP_FILE="${STAMP_FILE:-$SITE_DIR/.deploy-sha}"
 IF_CHANGED=0
 
 if [[ "${1:-}" == "--if-changed" ]]; then
@@ -85,7 +86,12 @@ git fetch origin "$BRANCH"
 LOCAL_SHA="$(git rev-parse HEAD)"
 REMOTE_SHA="$(git rev-parse "origin/$BRANCH")"
 
-if [[ "$IF_CHANGED" -eq 1 && "$LOCAL_SHA" == "$REMOTE_SHA" && -f "$SITE_DIR/index.html" ]]; then
+DEPLOYED_SHA=""
+if [[ -f "$STAMP_FILE" ]]; then
+	DEPLOYED_SHA="$(tr -d '[:space:]' < "$STAMP_FILE")"
+fi
+
+if [[ "$IF_CHANGED" -eq 1 && "$REMOTE_SHA" == "$DEPLOYED_SHA" && -f "$SITE_DIR/index.html" ]]; then
 	exit 0
 fi
 
@@ -113,5 +119,6 @@ fi
 mkdir -p "$SITE_DIR"
 log "publish to $SITE_DIR"
 rsync -a --delete "$REPO_DIR/dist/" "$SITE_DIR/"
+git rev-parse HEAD > "$STAMP_FILE"
 
 log "done $(git rev-parse --short HEAD)"
