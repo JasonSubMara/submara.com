@@ -40,6 +40,7 @@ need() {
 }
 
 use_node_22() {
+	export PATH="$HOME/.local/node22/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 	export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 	if [[ -s "$NVM_DIR/nvm.sh" ]]; then
 		# nvm is required on this server because the system Node is 18.
@@ -55,7 +56,7 @@ use_node_22() {
 		/usr/local/node22/bin \
 		/usr/local/bin
 	do
-		if [[ -x "$candidate/node" ]]; then
+		if [[ -x "$candidate/node" && -x "$candidate/npm" ]]; then
 			export PATH="$candidate:$PATH"
 			break
 		fi
