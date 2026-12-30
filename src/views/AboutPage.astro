@@ -1,50 +1,59 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import { SITE_TITLE } from '../consts';
-import { contact, techStack } from '../data/site';
-import { getLocaleFromUrl, pageTitle } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
+import { copy, pageTitle } from '../copy';
+import { contact, friends, projects, techStack } from '../data/site';
+import { getPosts } from '../posts';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
-const locale = getLocaleFromUrl(Astro.url);
-const t = useTranslations(locale);
+const posts = await getPosts();
 ---
 
-<SiteLayout title={pageTitle(locale, t.about.title)} description={`${SITE_TITLE} — ${t.description}`}>
-	<main>
-		<div class="wrap">
-			<div class="ph">
-				<h1>{t.about.title}</h1>
-				<p>{SITE_TITLE} — {t.description}</p>
+<SiteLayout title={pageTitle(copy.about.title)} description={`${SITE_TITLE} — ${copy.description}`}>
+	<div class="wrap">
+		<PageHeader title={copy.about.title} lede={`${SITE_TITLE} — ${copy.description}`} />
+		<div class="about-grid">
+			<div>
+				<div class="slabel">{copy.about.bioLabel}</div>
+				<div class="bio">
+					{copy.about.bio.map((paragraph) => <p>{paragraph}</p>)}
+				</div>
 			</div>
-			<div class="about-grid">
-				<div>
-					<div class="slabel">{t.about.bioLabel}</div>
-					<div class="bio">
-						{t.about.bio.map((paragraph) => <p>{paragraph}</p>)}
-					</div>
+			<div>
+				<div class="slabel">{copy.about.stackLabel}</div>
+				<div class="tech-tags">
+					{techStack.map((item) => <span class="ttag">{item}</span>)}
 				</div>
-				<div>
-					<div class="slabel">{t.about.stackLabel}</div>
-					<div class="tech-tags">
-						{techStack.map((item) => <span class="ttag">{item}</span>)}
-					</div>
-					<div class="slabel">{t.about.contactLabel}</div>
-					<ul class="clist">
-						<li>
-							<span class="clabel">{t.about.email}</span>
-							<a href={`mailto:${contact.email}`}>{contact.email}</a>
-						</li>
-						<li>
-							<span class="clabel">X</span>
-							<a href={contact.x.href} target="_blank" rel="noopener noreferrer">{contact.x.label}</a>
-						</li>
-						<li>
-							<span class="clabel">{t.about.wechat}</span>
-							<span>{contact.wechat}</span>
-						</li>
-					</ul>
-				</div>
+				<div class="slabel">{copy.about.contactLabel}</div>
+				<ul class="clist">
+					<li>
+						<span class="clabel">{copy.about.email}</span>
+						<a href={`mailto:${contact.email}`}>{contact.email}</a>
+					</li>
+					<li>
+						<span class="clabel">X</span>
+						<a href={contact.x.href} target="_blank" rel="noopener noreferrer">{contact.x.label}</a>
+					</li>
+					<li>
+						<span class="clabel">{copy.about.wechat}</span>
+						<span>{contact.wechat}</span>
+					</li>
+				</ul>
 			</div>
 		</div>
-	</main>
+		<div class="about-metrics">
+			<a class="metric" href="/blog">
+				<span class="metric-value">{String(posts.length).padStart(2, '0')}</span>
+				<span class="metric-label">{copy.home.metricPosts}</span>
+			</a>
+			<a class="metric" href="/projects">
+				<span class="metric-value">{String(projects.length).padStart(2, '0')}</span>
+				<span class="metric-label">{copy.home.metricProjects}</span>
+			</a>
+			<a class="metric" href="/links">
+				<span class="metric-value">{String(friends.length).padStart(2, '0')}</span>
+				<span class="metric-label">{copy.home.metricFriends}</span>
+			</a>
+		</div>
+	</div>
 </SiteLayout>

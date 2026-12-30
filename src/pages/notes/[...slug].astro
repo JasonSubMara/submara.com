@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import NotePost from '../../layouts/NotePost.astro';
+import { getNotes } from '../../posts';
+
+export async function getStaticPaths() {
+	const notes = await getNotes();
+	return notes.map((note) => ({
+		params: { slug: note.id },
+		props: { note },
+	}));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const bodyText = (note.body ?? '')
+	.replace(/^>\s?/gm, '')
+	.replace(/\s+/g, ' ')
+	.trim();
+const lede = note.data.description === bodyText ? '' : note.data.description;
+---
+
+<NotePost {...note.data} lede={lede}>
+	<Content />
+</NotePost>

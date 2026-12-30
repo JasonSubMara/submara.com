@@ -1,0 +1,63 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const faqs = [
+	{
+		q: '需要在应用里登录吗？',
+		a: '不需要。打开就能用。账本可以只留在这台手机；想多台设备跟上，用系统里的 iCloud 即可。',
+	},
+	{
+		q: '怎么用 iCloud 同步？',
+		a: '在手机「设置」里登录你的 Apple 账号并打开 iCloud。回到青蚨守舍，「我的」页头可查看同步状态。打开后，账单、账户和预算会在同一 Apple 账号下的设备之间自动同步。',
+	},
+	{
+		q: '换手机或卸载重装，数据还在吗？',
+		a: '开了 iCloud 的话，用同一 Apple 账号的其他设备或重装后打开应用，账本会对上来。一直没开 iCloud 的，数据只在这台手机，卸载前请先导出，或先打开 iCloud。',
+	},
+	{
+		q: '别人的 iCloud 会看到我的账吗？',
+		a: '不会。同步只在你自己的 Apple 账号下的设备之间；换了别的 Apple 账号，跟的是那一边的 iCloud，两边不会混在一起。',
+	},
+	{
+		q: '怎么删除账本数据？',
+		a: '打开「我的」，点页头进入「iCloud 同步」，再点「删除数据」。默认是「删除 iCloud 数据」：只删 iCloud，这台手机上的账留下；若仍开着 iCloud，本机这份之后会再同步上去。若要本机和 iCloud 一起删干净，选「删除所有数据」并确认；那样删除后无法恢复。',
+	},
+	{
+		q: '导出的文件会上传吗？',
+		a: '不会。导出时文件在手机上生成，经系统分享面板由你自己决定去向，应用不会上传，也不留副本。',
+	},
+];
+---
+
+<SiteLayout title="支持 — 青蚨守舍" description="青蚨守舍 App 的支持页面：常见问题解答与联系我们。">
+	<div class="wrap">
+		<PageHeader title="支持" lede="中文个人记账 App：记收支、管账户，一眼看清净资产。">
+			<p slot="meta">青蚨守舍</p>
+		</PageHeader>
+		<section class="legal-block">
+			<h2 class="stitle">常见问题</h2>
+			<div class="qa-list">
+				{
+					faqs.map((item) => (
+						<article class="qa">
+							<h3>{item.q}</h3>
+							<p>{item.a}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+		<section class="legal-block">
+			<article class="qa contact-card">
+				<h2>联系我们</h2>
+				<p>有问题、建议或遇到了故障，发邮件给我们，我们通常在 2 个工作日内回复：</p>
+				<p><a href="mailto:jasonsubmara@gmail.com">jasonsubmara@gmail.com</a></p>
+			</article>
+		</section>
+		<nav class="legal-links" aria-label="相关页面">
+			<a class="plink" href="/projects/qing-fu-shou-she/">项目 →</a>
+			<a class="plink" href="/qingfushoushe/privacy/">隐私政策 →</a>
+		</nav>
+	</div>
+</SiteLayout>

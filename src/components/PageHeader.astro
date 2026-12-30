@@ -1,0 +1,18 @@
+---
+interface Props {
+	title: string;
+	lede?: string;
+}
+
+const { title, lede } = Astro.props;
+---
+
+<header class="ph">
+	<div class="ph-copy">
+		<slot name="meta" />
+		<h1>{title}</h1>
+		{lede && <p>{lede}</p>}
+		<slot />
+	</div>
+	<slot name="aside" />
+</header>

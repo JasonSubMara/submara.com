@@ -3,7 +3,6 @@ title: "我的第一个IOS应用「青蚨守舍」"
 description: "我的第一个IOS应用「青蚨守舍」"
 pubDate: 2026-11-04
 category: "IOS"
-section: "tech"
 ---
 
 ### 典故源头：青蚨还钱

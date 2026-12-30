@@ -1,20 +1,11 @@
 ---
-import { getLocalizedPosts, hasMissingEnglishPosts } from '../i18n/posts';
-import BlogSectionFilter from '../components/BlogSectionFilter.astro';
+import PageHeader from '../components/PageHeader.astro';
 import PostItem from '../components/PostItem.astro';
-import { getLocaleFromUrl, localizePath, pageTitle } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
+import { copy, pageTitle } from '../copy';
+import { getPosts } from '../posts';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
-const locale = getLocaleFromUrl(Astro.url);
-const t = useTranslations(locale);
-const posts = await getLocalizedPosts(locale);
-const showLangNote = locale === 'en' && (await hasMissingEnglishPosts());
-const sections = [
-	{ id: 'all', label: t.blog.filterAll },
-	{ id: 'tech', label: t.blog.filterTech },
-	{ id: 'life', label: t.blog.filterLife },
-];
+const posts = await getPosts();
 
 function shanghaiYear(date: Date) {
 	return date.toLocaleString('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric' });
@@ -32,121 +23,29 @@ const groups = posts.reduce<{ year: string; posts: typeof posts }[]>((acc, post)
 }, []);
 ---
 
-<SiteLayout title={pageTitle(locale, t.blog.title)} description={t.blog.pageDescription}>
-	<main>
-		<div class="wrap blog-archive">
-			<div class="ph">
-				<div class="ph-copy">
-					<h1>{t.blog.title}</h1>
-					{showLangNote && t.blog.langNote && <p>{t.blog.langNote}</p>}
-				</div>
-				<BlogSectionFilter items={sections} ariaLabel={t.blog.filterAria} />
-			</div>
-			{
-				groups.map((group) => (
-					<section class="byear-group" data-year-group>
-						<h2 class="byear reveal">
-							<span>{t.blog.year}</span>
-							{group.year}
-						</h2>
-						<div class="blist">
-							{group.posts.map((post, index) => (
-								<div
-									class="reveal"
-									style={`--reveal-i: ${index}`}
-									data-post-section={post.data.section}
-								>
-									<PostItem
-										href={localizePath(locale, `/blog/${post.id}/`)}
-										title={post.data.title}
-										pubDate={post.data.pubDate}
-										dateFormat="md"
-									/>
-								</div>
-							))}
-						</div>
-					</section>
-				))
-			}
-			<p class="blog-empty" data-blog-empty hidden>{t.blog.empty}</p>
-		</div>
-	</main>
+<SiteLayout title={pageTitle(copy.blog.title)} description={copy.blog.pageDescription}>
+	<div class="wrap blog-archive">
+		<PageHeader title={copy.blog.title} lede={copy.blog.pageDescription} />
+		{
+			groups.map((group) => (
+				<section class="byear-group">
+					<h2 class="byear">
+						<span>{copy.blog.year}</span>
+						{group.year}
+					</h2>
+					<div class="blist">
+						{group.posts.map((post) => (
+							<PostItem
+								href={`/blog/${post.id}/`}
+								title={post.data.title}
+								pubDate={post.data.pubDate}
+								dateFormat="md"
+							/>
+						))}
+					</div>
+				</section>
+			))
+		}
+		{posts.length === 0 && <p class="blog-empty">{copy.blog.empty}</p>}
+	</div>
 </SiteLayout>
-
-<script>
-	const PARAM = 'section';
-	const valid = new Set(['all', 'tech', 'life']);
-	const filters = [...document.querySelectorAll<HTMLButtonElement>('.blog-filters button')];
-	const posts = document.querySelectorAll<HTMLElement>('[data-post-section]');
-	const groups = document.querySelectorAll<HTMLElement>('[data-year-group]');
-	const empty = document.querySelector<HTMLElement>('[data-blog-empty]');
-
-	function currentSection() {
-		const value = new URLSearchParams(location.search).get(PARAM);
-		return value && valid.has(value) ? value : 'all';
-	}
-
-	function applySection(section: string, persist = true) {
-		let visible = 0;
-
-		posts.forEach((item) => {
-			const match = section === 'all' || item.dataset.postSection === section;
-			item.hidden = !match;
-			if (match) {
-				visible += 1;
-				item.classList.add('is-in');
-			}
-		});
-
-		groups.forEach((group) => {
-			const hasVisible = [...group.querySelectorAll<HTMLElement>('[data-post-section]')].some(
-				(item) => !item.hidden,
-			);
-			group.hidden = !hasVisible;
-			group.style.display = hasVisible ? '' : 'none';
-			if (hasVisible) group.querySelector('.byear')?.classList.add('is-in');
-		});
-
-		if (empty) empty.hidden = visible > 0;
-
-		filters.forEach((button) => {
-			const selected = button.dataset.section === section;
-			button.setAttribute('aria-pressed', selected ? 'true' : 'false');
-			button.classList.toggle('is-active', selected);
-		});
-
-		if (!persist) return;
-
-		const url = new URL(location.href);
-		if (section === 'all') url.searchParams.delete(PARAM);
-		else url.searchParams.set(PARAM, section);
-		history.replaceState({}, '', url);
-	}
-
-	applySection(currentSection(), false);
-
-	const items = document.querySelectorAll('.blog-archive .reveal:not([hidden])');
-
-	if (!('IntersectionObserver' in window)) {
-		items.forEach((item) => item.classList.add('is-in'));
-	} else {
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (!entry.isIntersecting) continue;
-					entry.target.classList.add('is-in');
-					observer.unobserve(entry.target);
-				}
-			},
-			{ threshold: 0.01, rootMargin: '0px 0px -32px 0px' },
-		);
-
-		items.forEach((item) => observer.observe(item));
-	}
-
-	filters.forEach((button) => {
-		button.addEventListener('click', () => {
-			if (button.dataset.section) applySection(button.dataset.section);
-		});
-	});
-</script>

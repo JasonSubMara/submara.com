@@ -3,7 +3,6 @@ title: "公共Hooks封装之文字溢出提示useEllipsisPopper"
 description: "公共Hooks封装之文字溢出提示useEllipsisPopper"
 pubDate: 2023-09-12
 category: "HOOKS"
-section: "tech"
 ---
 ## 写在前面
 对于经常需要开发企业管理后台的前端开发来说，一定会遇到表格内显示字段省略后提示浮窗的需求场景，当然成熟的 UI 框架也已经解决了这一需求场景。但是对于整个项目或系统来说，类似的场景如何更好的复用，以及目前实际使用的 UI 框架可能不符合需求，因此结合实际业务封装了这个Hooks和对应扩展的业务组件。

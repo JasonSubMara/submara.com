@@ -1,37 +1,27 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { copy, pageTitle } from '../copy';
 import { projects } from '../data/site';
-import { getLocaleFromUrl, localizePath, localizeProject, pageTitle } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
 import SiteLayout from '../layouts/SiteLayout.astro';
-
-const locale = getLocaleFromUrl(Astro.url);
-const t = useTranslations(locale);
 ---
 
-<SiteLayout title={pageTitle(locale, t.projects.title)} description={t.projects.pageDescription}>
-	<main>
-		<div class="wrap">
-			<div class="ph">
-				<h1>{t.projects.title}</h1>
-				<p>{t.projects.pageDescription}</p>
-			</div>
-			<div class="grid3" style="padding-bottom: 4rem;">
-				{
-					projects.map((project) => {
-						const localized = localizeProject(project, locale);
-						return (
-							<ProjectCard
-								title={localized.title}
-								tags={localized.tags}
-								image={localized.image}
-								href={localizePath(locale, `/projects/${project.slug}/`)}
-								heading="h2"
-							/>
-						);
-					})
-				}
-			</div>
+<SiteLayout title={pageTitle(copy.projects.title)} description={copy.projects.pageDescription}>
+	<div class="wrap">
+		<PageHeader title={copy.projects.title} lede={copy.projects.pageDescription} />
+		<div class="project-grid plist">
+			{
+				projects.map((project) => (
+					<ProjectCard
+						title={project.title}
+						summary={project.summary}
+						tags={project.tags}
+						image={project.image}
+						href={`/projects/${project.slug}/`}
+						heading="h2"
+					/>
+				))
+			}
 		</div>
-	</main>
+	</div>
 </SiteLayout>

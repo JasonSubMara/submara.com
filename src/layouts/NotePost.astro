@@ -1,0 +1,58 @@
+---
+import ImageLightbox from '../components/ImageLightbox.astro';
+import { copy } from '../copy';
+import { getNotes } from '../posts';
+import SiteLayout from './SiteLayout.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	lede?: string;
+	pubDate: Date;
+	updatedDate?: Date;
+}
+
+const { title, description, lede = description, pubDate } = Astro.props;
+const related = (await getNotes()).filter((note) => note.data.title !== title).slice(0, 3);
+
+function noteDate(date: Date) {
+	return date.toLocaleDateString('zh-CN', {
+		timeZone: 'Asia/Shanghai',
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+	});
+}
+---
+
+<SiteLayout title={`${title} — JasonSubmara`} description={description}>
+	<div class="wrap note-article">
+		<p class="note-back">
+			<a href="/notes">{copy.notes.back}</a>
+		</p>
+		<header class="note-head">
+			<time datetime={pubDate.toISOString()}>{noteDate(pubDate)}</time>
+			<h1>{title}</h1>
+			{lede && <p>{lede}</p>}
+		</header>
+		<article class="prose note-prose">
+			<slot />
+		</article>
+		{
+			related.length > 0 && (
+				<nav class="note-more" aria-label={copy.notes.related}>
+					<p>{copy.notes.related}</p>
+					<ul>
+						{related.map((note) => (
+							<li>
+								<a href={`/notes/${note.id}/`}>{note.data.title}</a>
+								<time datetime={note.data.pubDate.toISOString()}>{noteDate(note.data.pubDate)}</time>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)
+		}
+	</div>
+	<ImageLightbox openLabel={copy.blog.imagePreview} closeLabel={copy.blog.imageClose} />
+</SiteLayout>

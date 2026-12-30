@@ -1,53 +1,46 @@
 ---
-import { getLocaleFromUrl, navItems, switchLocalePath } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
+import { copy } from '../copy';
 
-const locale = getLocaleFromUrl(Astro.url);
-const t = useTranslations(locale);
-const links = navItems(locale);
+const links = [
+	{ href: '/', label: copy.nav.home },
+	{ href: '/blog', label: copy.nav.blog },
+	{ href: '/notes', label: copy.nav.notes },
+	{ href: '/projects', label: copy.nav.projects },
+	{ href: '/about', label: copy.nav.about },
+	{ href: '/links', label: copy.nav.links },
+];
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-const zhHref = switchLocalePath(Astro.url.pathname, 'zh');
-const enHref = switchLocalePath(Astro.url.pathname, 'en');
 
 function isActive(href: string) {
 	const target = href.replace(/\/$/, '') || '/';
-	if (target === '/' || target === '/en') {
-		return pathname === '/' || pathname === '/en';
-	}
+	if (target === '/') return pathname === '/';
 	return pathname === target || pathname.startsWith(`${target}/`);
 }
 ---
 
-<nav class="nav">
-	<a href={links[0].href} class="nav-logo" aria-label={t.navAria.home}>
-		<img src="/logo.webp" alt="JasonSubmara Logo" width="40" height="40" />
-	</a>
-	<div class="nav-end">
-		<ul class="nav-links" id="nl">
-			{
-				links.map((link) => (
-					<li>
-						<a href={link.href} class:list={{ active: isActive(link.href) }}>
-							{link.label}
-						</a>
-					</li>
-				))
-			}
-		</ul>
-		<div class="lang-switch" aria-label="Language">
-			<a href={zhHref} class:list={{ active: locale === 'zh' }} hreflang="zh-CN" lang="zh-CN">
-				{t.lang.zh}
-			</a>
-			<span aria-hidden="true">/</span>
-			<a href={enHref} class:list={{ active: locale === 'en' }} hreflang="en" lang="en">
-				{t.lang.en}
-			</a>
+<header class="nav">
+	<div class="nav-inner">
+		<a href="/" class="nav-logo" aria-label={copy.navAria.home}>
+			<span class="wordmark">JasonSubmara</span>
+		</a>
+		<div class="nav-end">
+			<ul class="nav-links" id="nl">
+				{
+					links.map((link) => (
+						<li>
+							<a href={link.href} class:list={{ active: isActive(link.href) }}>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<button class="nav-toggle" id="nt" type="button" aria-label={copy.navAria.menu} aria-expanded="false">
+				<span></span><span></span><span></span>
+			</button>
 		</div>
-		<button class="nav-toggle" id="nt" type="button" aria-label={t.navAria.menu} aria-expanded="false">
-			<span></span><span></span><span></span>
-		</button>
 	</div>
-</nav>
+</header>
 
 <script>
 	const toggle = document.getElementById('nt');
@@ -56,15 +49,5 @@ function isActive(href: string) {
 	toggle?.addEventListener('click', () => {
 		const open = links?.classList.toggle('open') ?? false;
 		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-	});
-
-	document.querySelectorAll<HTMLAnchorElement>('.lang-switch a').forEach((link) => {
-		const pathname = new URL(link.href, location.origin).pathname;
-		const syncSearch = () => {
-			link.href = `${pathname}${location.search}${location.hash}`;
-		};
-		syncSearch();
-		link.addEventListener('pointerdown', syncSearch);
-		link.addEventListener('focus', syncSearch);
 	});
 </script>

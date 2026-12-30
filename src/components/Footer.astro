@@ -1,15 +1,12 @@
 ---
-import { getLocaleFromUrl } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
+import { copy } from '../copy';
 
 const year = new Date().getFullYear();
-const t = useTranslations(getLocaleFromUrl(Astro.url));
 ---
 
-<footer>
-	<p>
-		© {year} JasonSubmara. {t.footer}
-		{' '}
+<footer class="site-footer">
+	<p class="footer-base">
+		<span>© {year} JasonSubmara. {copy.footer}</span>
 		<a href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">浙ICP备2021034221号</a>
 	</p>
 </footer>

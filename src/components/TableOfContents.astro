@@ -37,10 +37,10 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 	}
 
 	.toc-label {
-		font-family: var(--font);
-		font-size: 0.72rem;
-		font-weight: 500;
-		color: var(--muted);
+		font-family: var(--serif);
+		font-size: 12px;
+		font-weight: 400;
+		color: var(--stone);
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		margin-bottom: 0.75rem;
@@ -50,11 +50,11 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 
 	.toc-link {
 		display: block;
-		font-size: 0.82rem;
+		font-size: 13px;
 		line-height: 1.55;
-		color: var(--muted);
+		color: var(--olive);
 		padding: 0.32rem 0 0.32rem 0.75rem;
-		border-left: 1.5px solid var(--border);
+		border-left: 2px solid transparent;
 		letter-spacing: 0.02em;
 		transition:
 			color 0.15s,
@@ -63,16 +63,16 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 
 	.toc-link.depth-3 {
 		padding-left: 1.4rem;
-		font-size: 0.76rem;
+		font-size: 12px;
 	}
 
 	.toc-link:hover,
 	.toc-link.active {
-		color: var(--fg);
-		border-left-color: var(--fg);
+		color: var(--brand);
+		border-left-color: var(--brand);
 	}
 
-	@media (max-width: 1023px) {
+	@media (max-width: 880px) {
 		.toc {
 			position: static;
 			max-height: none;

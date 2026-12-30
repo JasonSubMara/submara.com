@@ -1,72 +1,130 @@
 ---
-import { getLocalizedPosts } from '../i18n/posts';
-import PostItem from '../components/PostItem.astro';
+import FriendCard from '../components/FriendCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { featuredProjects } from '../data/site';
-import { getLocaleFromUrl, homeTitle, localizePath, localizeProject } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
+import SectionHead from '../components/SectionHead.astro';
+import { copy, homeTitle } from '../copy';
+import { friends, projects } from '../data/site';
+import { getPosts } from '../posts';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
-const locale = getLocaleFromUrl(Astro.url);
-const t = useTranslations(locale);
-const posts = await getLocalizedPosts(locale);
-const latestPosts = posts.slice(0, 2);
+const posts = await getPosts();
+const latestPosts = posts.slice(0, 4);
+const catalogProjects = projects;
+const homeFriends = friends.slice(0, 3);
+
+function catalogDate(date: Date) {
+	const [, month, day] = date.toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' }).split('-');
+	return `${month}.${day}`;
+}
+
+function projectYear(period: string) {
+	return period.match(/\d{4}/)?.[0] ?? period;
+}
 ---
 
-<SiteLayout title={homeTitle(locale)} description={t.description}>
-	<main>
+<SiteLayout title={homeTitle()} description={copy.description}>
+	<div class="wrap">
 		<section class="hero">
-			<div class="hero-logo">
-				<img src="/logo.webp" alt={t.home.logoAlt} width="140" height="140" />
-			</div>
-			<h1>{t.tagline}</h1>
-			<p class="hero-sub">{t.description}</p>
-			<div class="cta">
-				<a href={localizePath(locale, '/projects')} class="btn-p">{t.home.viewProjects}</a>
-				<a href={localizePath(locale, '/blog')} class="btn-s">{t.home.readBlog}</a>
+			<p class="hero-kicker">{copy.home.kicker}</p>
+			<h1>{copy.tagline}</h1>
+			<div class="hero-split">
+				<div class="hero-copy">
+					<p>{copy.about.bio[0]}</p>
+					<div class="cta">
+						<a href="/projects" class="btn-p">{copy.home.viewProjects}</a>
+						<a href="/blog" class="btn-s">{copy.home.readBlog}</a>
+					</div>
+				</div>
+				<div class="metrics">
+					<a class="metric" href="/blog">
+						<span class="metric-value">{String(posts.length).padStart(2, '0')}</span>
+						<span class="metric-label">{copy.home.metricPosts}</span>
+					</a>
+					<a class="metric" href="/projects">
+						<span class="metric-value">{String(projects.length).padStart(2, '0')}</span>
+						<span class="metric-label">{copy.home.metricProjects}</span>
+					</a>
+					<a class="metric" href="/links">
+						<span class="metric-value">{String(friends.length).padStart(2, '0')}</span>
+						<span class="metric-label">{copy.home.metricFriends}</span>
+					</a>
+				</div>
 			</div>
 		</section>
 
-		<div class="wrap">
-			<div class="hs latest-posts">
-				<div class="hs-head">
-					<h2 class="stitle">{t.home.latestPosts}</h2>
-					<a href={localizePath(locale, '/blog')}>{t.home.viewAll}</a>
+		<section class="hs">
+			<SectionHead title={copy.home.latestPosts} href="/blog" more={copy.home.viewAll} />
+			<div class="catalog">
+				<div class="catalog-col">
+					<h3>{copy.home.catalogBlog}</h3>
+					<ul class="catalog-list">
+						{
+							latestPosts.map((post) => (
+								<li class="catalog-item">
+									<a href={`/blog/${post.id}/`}>
+										<span class="catalog-date">{catalogDate(post.data.pubDate)}</span>
+										<span>
+											<span class="catalog-title">{post.data.title}</span>
+											{post.data.category && <span class="catalog-meta">{post.data.category}</span>}
+										</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
 				</div>
-				<div class="blist">
-					{
-						latestPosts.map((post) => (
-							<PostItem
-								href={localizePath(locale, `/blog/${post.id}/`)}
-								title={post.data.title}
-								pubDate={post.data.pubDate}
-							/>
-						))
-					}
+				<div class="catalog-col">
+					<h3>{copy.home.catalogProjects}</h3>
+					<ul class="catalog-list">
+						{
+							catalogProjects.map((project) => (
+								<li class="catalog-item">
+									<a href={`/projects/${project.slug}/`}>
+										<span class="catalog-date">{projectYear(project.period)}</span>
+										<span>
+											<span class="catalog-title">{project.title}</span>
+											<span class="catalog-meta">{project.role}</span>
+										</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
 				</div>
 			</div>
+		</section>
 
-			<div class="hs">
-				<div class="hs-head">
-					<h2 class="stitle">{t.home.selectedProjects}</h2>
-					<a href={localizePath(locale, '/projects')}>{t.home.viewAll}</a>
-				</div>
-				<div class="grid3">
-					{
-						featuredProjects.map((project) => {
-							const localized = localizeProject(project, locale);
-							return (
-								<ProjectCard
-									title={localized.title}
-									tags={localized.tags}
-									image={localized.image}
-									href={localizePath(locale, `/projects/${project.slug}/`)}
-								/>
-							);
-						})
-					}
+		<section class="hs">
+			<SectionHead title={copy.home.selectedProjects} href="/projects" more={copy.home.viewAll} />
+			<div class="project-grid">
+				{
+					projects.map((project) => (
+						<ProjectCard
+							title={project.title}
+							summary={project.summary}
+							tags={project.tags}
+							image={project.image}
+							href={`/projects/${project.slug}/`}
+						/>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="hs">
+			<SectionHead title={copy.home.aboutTitle} href="/about" more={copy.home.viewAll} />
+			<div class="home-about">
+				<div class="bio">
+					{copy.about.bio.map((paragraph) => <p>{paragraph}</p>)}
 				</div>
 			</div>
-		</div>
-	</main>
+		</section>
+
+		<section class="hs">
+			<SectionHead title={copy.home.friendsTitle} href="/links" more={copy.home.viewAll} />
+			<div class="home-friends">
+				{homeFriends.map((friend) => <FriendCard name={friend.name} url={friend.url} />)}
+			</div>
+		</section>
+	</div>
 </SiteLayout>

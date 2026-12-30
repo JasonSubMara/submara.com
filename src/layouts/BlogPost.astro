@@ -2,11 +2,12 @@
 import type { MarkdownHeading } from 'astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
+import PageHeader from '../components/PageHeader.astro';
 import PostItem from '../components/PostItem.astro';
+import SectionHead from '../components/SectionHead.astro';
 import TableOfContents from '../components/TableOfContents.astro';
-import { getLocalizedPosts } from '../i18n/posts';
-import { getLocaleFromUrl, localizePath } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
+import { copy } from '../copy';
+import { getPosts } from '../posts';
 import SiteLayout from './SiteLayout.astro';
 
 interface Props {
@@ -20,53 +21,42 @@ interface Props {
 }
 
 const { title, description, pubDate, category, headings = [] } = Astro.props;
-const locale = getLocaleFromUrl(Astro.url);
-const t = useTranslations(locale);
-const related = (await getLocalizedPosts(locale))
-	.filter((post) => post.data.title !== title)
-	.slice(0, 3);
+const related = (await getPosts()).filter((post) => post.data.title !== title).slice(0, 3);
 ---
 
 <SiteLayout title={`${title} — JasonSubmara`} description={description}>
-	<main>
-		<div class="wrap">
-			<div class="ph">
-				<p>
-					<FormattedDate date={pubDate} />
-					{category && <span class="badge">{category}</span>}
-				</p>
-				<h1>{title}</h1>
-				<p>{description}</p>
-			</div>
-			<div class="post-layout">
-				<article class="prose">
-					<slot />
-				</article>
-				<TableOfContents headings={headings} label={t.blog.toc} ariaLabel={t.blog.tocAria} />
-			</div>
-			{
-				related.length > 0 && (
-					<section class="hs" style="padding-top: 0; border-top: none; padding-bottom: 4rem;">
-						<div class="hs-head">
-							<h2 class="stitle">{t.blog.related}</h2>
-							<a href={localizePath(locale, '/blog')}>{t.blog.viewAll}</a>
-						</div>
-						<div class="blist">
-							{related.map((post) => (
-								<PostItem
-									href={localizePath(locale, `/blog/${post.id}/`)}
-									title={post.data.title}
-									description={post.data.description}
-									pubDate={post.data.pubDate}
-								/>
-							))}
-						</div>
-					</section>
-				)
-			}
+	<div class="wrap">
+		<PageHeader title={title} lede={description}>
+			<p slot="meta">
+				<FormattedDate date={pubDate} />
+				{category && <span class="badge">{category}</span>}
+			</p>
+		</PageHeader>
+		<div class="post-layout">
+			<article class="prose">
+				<slot />
+			</article>
+			<TableOfContents headings={headings} label={copy.blog.toc} ariaLabel={copy.blog.tocAria} />
 		</div>
-	</main>
-	<ImageLightbox openLabel={t.blog.imagePreview} closeLabel={t.blog.imageClose} />
+		{
+			related.length > 0 && (
+				<section class="hs" style="padding-top: 0; border-top: none; padding-bottom: 4rem;">
+					<SectionHead title={copy.blog.related} href="/blog" more={copy.blog.viewAll} />
+					<div class="blist">
+						{related.map((post) => (
+							<PostItem
+								href={`/blog/${post.id}/`}
+								title={post.data.title}
+								description={post.data.description}
+								pubDate={post.data.pubDate}
+							/>
+						))}
+					</div>
+				</section>
+			)
+		}
+	</div>
+	<ImageLightbox openLabel={copy.blog.imagePreview} closeLabel={copy.blog.imageClose} />
 </SiteLayout>
 
 <style>
@@ -82,7 +72,7 @@ const related = (await getLocalizedPosts(locale))
 		min-width: 0;
 	}
 
-	@media (max-width: 1023px) {
+	@media (max-width: 880px) {
 		.post-layout {
 			grid-template-columns: 1fr;
 			gap: 0;

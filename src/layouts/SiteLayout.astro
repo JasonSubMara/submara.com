@@ -2,8 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { localeHtmlLang } from '../i18n/config';
-import { getLocaleFromUrl } from '../i18n/utils';
+import { copy } from '../copy';
 import '../styles/global.css';
 
 interface Props {
@@ -13,17 +12,19 @@ interface Props {
 }
 
 const { title, description, image } = Astro.props;
-const locale = getLocaleFromUrl(Astro.url);
 ---
 
 <!doctype html>
-<html lang={localeHtmlLang[locale]}>
+<html lang="zh-CN">
 	<head>
 		<BaseHead title={title} description={description} image={image} />
 	</head>
 	<body>
+		<a class="skip-link" href="#main">{copy.skipToContent}</a>
 		<Header />
-		<slot />
+		<main id="main">
+			<slot />
+		</main>
 		<Footer />
 	</body>
 </html>

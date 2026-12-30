@@ -1,22 +1,14 @@
 ---
-import { getLocaleFromUrl, localizePath, pageTitle } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
+import PageHeader from '../components/PageHeader.astro';
+import { copy, pageTitle } from '../copy';
 import SiteLayout from '../layouts/SiteLayout.astro';
-
-const locale = getLocaleFromUrl(Astro.url);
-const t = useTranslations(locale);
 ---
 
-<SiteLayout title={pageTitle(locale, t.notFound.title)} description={t.notFound.title}>
-	<main>
-		<div class="wrap">
-			<div class="ph">
-				<h1>404</h1>
-				<p>{t.notFound.message}</p>
-			</div>
-			<p style="padding-bottom: 4rem;">
-				<a href={localizePath(locale, '/')} class="btn-p">{t.notFound.backHome}</a>
-			</p>
-		</div>
-	</main>
+<SiteLayout title={pageTitle(copy.notFound.title)} description={copy.notFound.title}>
+	<div class="wrap">
+		<PageHeader title="404" lede={copy.notFound.message} />
+		<p style="padding-bottom: 4rem;">
+			<a href="/" class="btn-p">{copy.notFound.backHome}</a>
+		</p>
+	</div>
 </SiteLayout>

@@ -1,0 +1,112 @@
+@font-face {
+	font-family: 'TsangerJinKai02';
+	src: url('/fonts/TsangerJinKai02-W04.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	/* Kami surfaces */
+	--parchment: #f5f4ed;
+	--ivory: #faf9f5;
+	--inline-code-bg: #f0eee6;
+	--warm-sand: #e8e6dc;
+	--dark-surface: #30302e;
+	--deep-dark: #141413;
+
+	/* Kami text */
+	--near-black: #141413;
+	--dark-warm: #3d3d3a;
+	--olive: #504e49;
+	--stone: #6b6a64;
+
+	/* Kami rules */
+	--border: #e8e6dc;
+	--border-soft: #e5e3d8;
+	--line: #d8d5c8;
+
+	/* Single accent */
+	--brand: #1b365d;
+	--brand-light: #2d5a8a;
+	--brand-tint: #eef2f7;
+	--tag-bg: #e4ecf5;
+	--ivory-text: #faf9f5;
+
+	/* Legacy aliases used by existing markup */
+	--bg: var(--parchment);
+	--fg: var(--near-black);
+	--muted: var(--stone);
+	--accent: var(--brand);
+	--hover: var(--warm-sand);
+	--btn: var(--brand);
+	--btnfg: var(--ivory-text);
+	--surface: var(--ivory);
+
+	/* Type */
+	--serif:
+		'TsangerJinKai02', 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', Charter,
+		Georgia, serif;
+	--sans: var(--serif);
+	--font: var(--serif);
+	--mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+	--latin-ui: var(--serif);
+
+	--text-floor: 12px;
+	--text-meta: 13px;
+	--text-secondary: 14px;
+	--text-body: 15px;
+	--text-lede: 16px;
+	--text-title: 22px;
+	--text-page: 32px;
+	--text-hero: clamp(2.4rem, 6vw, 4rem);
+
+	--leading-tight: 1.2;
+	--leading-dense: 1.45;
+	--leading-read: 1.75;
+	--leading-prose: 1.8;
+
+	/* Space: 4px ladder */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-10: 40px;
+	--space-12: 48px;
+	--space-16: 64px;
+	--space-20: 80px;
+	--space-24: 96px;
+
+	--radius-tag: 4px;
+	--radius-block: 8px;
+	--radius-pill: 999px;
+
+	--wrap: 1120px;
+	--gutter: 64px;
+	--nav-h: 72px;
+	--section: 96px;
+	--section-inner: 72px;
+}
+
+@media (max-width: 880px) {
+	:root {
+		--gutter: 24px;
+		--nav-h: 64px;
+		--section: 72px;
+		--section-inner: 54px;
+		--text-page: 26px;
+		--text-hero: clamp(2.1rem, 8vw, 3rem);
+	}
+}
+
+@media (max-width: 480px) {
+	:root {
+		--gutter: 16px;
+		--section: 56px;
+		--section-inner: 42px;
+		--text-page: 26px;
+	}
+}

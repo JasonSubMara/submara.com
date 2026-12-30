@@ -1,0 +1,86 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="隐私政策 — 青蚨守舍"
+	description="青蚨守舍 App 的隐私政策：我们收集哪些数据、如何使用、如何清除。"
+>
+	<div class="wrap">
+		<PageHeader title="隐私政策" lede="本政策适用于青蚨守舍 iOS 应用。最后更新：2026年11月11日。">
+			<p slot="meta">青蚨守舍</p>
+		</PageHeader>
+		<article class="prose legal">
+			<h2>我们收集哪些数据</h2>
+			<p>青蚨守舍只保存你手动录入的理财数据：</p>
+			<ul>
+				<li>
+					<strong>账户</strong>：存款、钱包、理财、固定资产、信用卡、贷款；每条可含名称、分类、金额、年利率、还款日或到期日、目标金额、备注；
+				</li>
+				<li><strong>账单</strong>：收入、支出、转账；每条可含分类、金额、账户、备注、标签；</li>
+				<li><strong>月预算</strong>：你设的每月预算金额；</li>
+				<li><strong>每日净资产</strong>：应用按你的账本算出的每日净资产记录；</li>
+				<li><strong>健康度相关数值</strong>：月收入、月支出、月还款、房产价值、车辆价值、持有成本。</li>
+			</ul>
+			<p>
+				我们不收集你的位置、通讯录、照片、健康数据或使用行为记录。应用没有埋点统计，也没有广告，也没有第三方
+				SDK。
+			</p>
+
+			<h2>数据放在哪</h2>
+			<ul>
+				<li>账本（账户、账单、月预算、每日净资产，以及健康度相关数值）默认保存在你的手机本机。</li>
+				<li>
+					本机已登录 iCloud 并可用时，上述账本经你的 iCloud 在同一 Apple 账号下的设备之间同步。青蚨守舍不会把账本存到自己的服务器。
+				</li>
+				<li>面容 ID 锁与还款提醒等设置只在本机。</li>
+				<li>导出的表格在手机上生成，经系统分享面板由你决定去向；应用不会上传，也不留副本。</li>
+			</ul>
+
+			<h2>我们如何使用数据</h2>
+			<ul>
+				<li>只在 App 内展示你的账户、账单、预算、净资产和分析；</li>
+				<li>经 iCloud 同步是为了让你自己的设备跟上；</li>
+				<li>你的数据不出售、不用于广告、不用于训练任何模型。</li>
+			</ul>
+
+			<h2>第三方</h2>
+			<ul>
+				<li>青蚨守舍不接入第三方分析、广告或营销工具。</li>
+				<li>
+					账本同步使用 Apple 的 iCloud，由 Apple 按其隐私政策处理；应用方服务器不再存放账本，也不再使用「通过 Apple
+					登录」做应用账号。
+				</li>
+			</ul>
+
+			<h2>保存与清除</h2>
+			<ul>
+				<li>
+					未开 iCloud 时，数据只在这台设备，卸载应用后本机这份随之删除（需要保留请先导出，或先打开 iCloud
+					让其他设备跟上）。
+				</li>
+				<li>
+					开了 iCloud 后，账本在你的 iCloud 里随你的 Apple 账号保存。若要删除，打开 App「我的 → iCloud
+					同步」，点<strong>删除数据</strong>：默认是<strong>删除 iCloud 数据</strong>（只删 iCloud，本机留下；若仍开着
+					iCloud，本机这份之后会再同步上去）；也可以选<strong>删除所有数据</strong>（本机和 iCloud
+					一起永久删除，无法恢复）。
+				</li>
+			</ul>
+
+			<h2>撤回同意</h2>
+			<p>
+				关掉本机 iCloud 或不让本应用使用 iCloud 后，新的改动不再经 iCloud 同步；已经同步出去的，仍在你的 iCloud
+				与其他已同步设备上，可用上面的「删除 iCloud 数据」或「删除所有数据」处理。
+			</p>
+
+			<h2>联系与生效</h2>
+			<p>本政策自 2026年11月3日 起生效。对隐私有任何疑问，写信给我们：</p>
+			<p><a href="mailto:jasonsubmara@gmail.com">jasonsubmara@gmail.com</a></p>
+		</article>
+		<nav class="legal-links" aria-label="相关页面">
+			<a class="plink" href="/projects/qing-fu-shou-she/">项目 →</a>
+			<a class="plink" href="/qingfushoushe/support/">支持 →</a>
+		</nav>
+	</div>
+</SiteLayout>

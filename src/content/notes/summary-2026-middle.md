@@ -3,7 +3,6 @@ title: "年中总结「2026」"
 description: "博客的第一篇总结文章"
 pubDate: 2026-09-17
 category: "SUMMARY"
-section: "life"
 ---
 
 

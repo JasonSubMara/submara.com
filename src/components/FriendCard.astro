@@ -1,0 +1,25 @@
+---
+import { copy } from '../copy';
+import { friendHost } from '../data/site';
+
+interface Props {
+	name: string;
+	url: string;
+}
+
+const { name, url } = Astro.props;
+---
+
+<a
+	href={url}
+	target="_blank"
+	rel="noopener noreferrer"
+	class="lcard"
+	aria-label={`${copy.links.open} ${name}`}
+>
+	<span class="lhead">
+		<span class="lname">{name}</span>
+		<span class="lopen" aria-hidden="true">↗</span>
+	</span>
+	<span class="lurl">{friendHost(url)}</span>
+</a>

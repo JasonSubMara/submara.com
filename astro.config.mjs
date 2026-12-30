@@ -7,25 +7,7 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://submara.com',
-	integrations: [
-		mdx(),
-		sitemap({
-			i18n: {
-				defaultLocale: 'zh',
-				locales: {
-					zh: 'zh-CN',
-					en: 'en',
-				},
-			},
-		}),
-	],
-	i18n: {
-		defaultLocale: 'zh',
-		locales: ['zh', 'en'],
-		routing: {
-			prefixDefaultLocale: false,
-		},
-	},
+	integrations: [mdx(), sitemap()],
 	markdown: {
 		shikiConfig: {
 			theme: 'min-light',
@@ -33,12 +15,25 @@ export default defineConfig({
 	},
 	redirects: {
 		'/friends': '/links',
-		'/notes': '/blog',
 		'/contact': '/about',
 		'/resume': '/about',
-		'/en/friends': '/en/links',
-		'/en/notes': '/en/blog',
-		'/en/contact': '/en/about',
-		'/en/resume': '/en/about',
+		'/qingfushoushe/privacy.html': '/qingfushoushe/privacy/',
+		'/qingfushoushe/support.html': '/qingfushoushe/support/',
+		'/en': '/',
+		'/en/blog': '/blog',
+		'/en/projects': '/projects',
+		'/en/about': '/about',
+		'/en/links': '/links',
+		'/en/friends': '/links',
+		'/en/notes': '/notes',
+		'/en/contact': '/about',
+		'/en/resume': '/about',
+		'/en/rss.xml': '/rss.xml',
+		'/en/qingfushoushe/privacy': '/qingfushoushe/privacy/',
+		'/en/qingfushoushe/support': '/qingfushoushe/support/',
+		'/en/blog/[...slug]': '/blog/[...slug]',
+		'/en/projects/[slug]': '/projects/[slug]',
+		'/blog/summary-2026-middle': '/notes/summary-2026-middle',
+		'/en/notes/[...slug]': '/notes/[...slug]',
 	},
 });

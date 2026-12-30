@@ -1,32 +1,16 @@
 ---
-import { friendDescription, friendHost, friends } from '../data/site';
-import { getLocaleFromUrl, pageTitle } from '../i18n/utils';
-import { useTranslations } from '../i18n/ui';
+import FriendCard from '../components/FriendCard.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { copy, pageTitle } from '../copy';
+import { friends } from '../data/site';
 import SiteLayout from '../layouts/SiteLayout.astro';
-
-const locale = getLocaleFromUrl(Astro.url);
-const t = useTranslations(locale);
 ---
 
-<SiteLayout title={pageTitle(locale, t.links.title)} description={t.links.pageDescription}>
-	<main>
-		<div class="wrap">
-			<div class="ph">
-				<h1>{t.links.title}</h1>
-				<p>{t.links.pageDescription}</p>
-			</div>
-			<div class="lgrid">
-				{
-					friends.map((friend) => (
-						<a href={friend.url} target="_blank" rel="noopener noreferrer" class="lcard">
-							<div class="lname">{friend.name}</div>
-							<p class="ldesc">{friendDescription(friend, locale)}</p>
-							<div class="lurl">{friendHost(friend.url)}</div>
-							<span class="larrow">{t.links.visit}</span>
-						</a>
-					))
-				}
-			</div>
+<SiteLayout title={pageTitle(copy.links.title)} description={copy.links.pageDescription}>
+	<div class="wrap">
+		<PageHeader title={copy.links.title} lede={copy.links.pageDescription} />
+		<div class="lgrid">
+			{friends.map((friend) => <FriendCard name={friend.name} url={friend.url} />)}
 		</div>
-	</main>
+	</div>
 </SiteLayout>

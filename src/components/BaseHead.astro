@@ -1,7 +1,5 @@
 ---
 import { SITE_TITLE } from '../consts';
-import { localeOg } from '../i18n/config';
-import { getLocaleFromUrl, localizePath, stripLocalePrefix } from '../i18n/utils';
 import GoogleAnalytics from './GoogleAnalytics.astro';
 
 interface Props {
@@ -13,11 +11,7 @@ interface Props {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const { title, description, image = '/logo.webp' } = Astro.props;
 const imageURL = new URL(image, Astro.site ?? Astro.url);
-const locale = getLocaleFromUrl(Astro.url);
-const barePath = stripLocalePrefix(Astro.url.pathname);
-const zhUrl = new URL(localizePath('zh', barePath), Astro.site);
-const enUrl = new URL(localizePath('en', barePath), Astro.site);
-const rssHref = new URL(localizePath(locale, '/rss.xml'), Astro.site);
+const rssHref = new URL('/rss.xml', Astro.site);
 ---
 
 <meta charset="utf-8" />
@@ -25,17 +19,15 @@ const rssHref = new URL(localizePath(locale, '/rss.xml'), Astro.site);
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={rssHref} />
-<link rel="alternate" hreflang="zh-CN" href={zhUrl} />
-<link rel="alternate" hreflang="en" href={enUrl} />
-<link rel="alternate" hreflang="x-default" href={zhUrl} />
 <meta name="generator" content={Astro.generator} />
 <meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f5f4ed" />
 <link rel="canonical" href={canonicalURL} />
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <meta property="og:type" content="website" />
-<meta property="og:locale" content={localeOg[locale]} />
+<meta property="og:locale" content="zh_CN" />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

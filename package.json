@@ -8,11 +8,9 @@
   },
   "scripts": {
     "dev": "astro dev --force",
-		"build": "npm run i18n && astro build",
+    "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "i18n": "node scripts/i18n.mjs",
-    "i18n:check": "node scripts/i18n.mjs --check"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.0",
